@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bitter:wght@400;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ===== BASE ===== */
+*{box-sizing:border-box}body{margin:0}a{color:inherit}
+.site{--titulo:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'Bitter',serif;line-height:1.7}
+.site h1,.site h2,.site h3{font-family:var(--titulo);line-height:1.15}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent-txt);outline-offset:2px}
+
+/* ===== MOLDURA (Shell): topo, menus, rodapé ===== */
+.topo{display:flex;align-items:center;gap:20px;padding:20px 32px}
+.topo h1{margin:0;font-size:2rem;color:var(--accent-txt)}.topo p{margin:0;font-size:.9rem}
+.logo{width:56px;height:56px;border:1px solid var(--accent-txt)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;font-family:'Inter',sans-serif;font-weight:600}
+nav a{padding:14px 20px;text-decoration:none}
+.global{background:#0b0b0b;color:#c9c9c9}.global a.active{background:var(--accent);color:var(--on-accent)}
+.sub{background:var(--sub-bg);color:var(--sub-ink)}.sub a.active{text-decoration:underline;text-underline-offset:6px}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:32px 24px}
+.rodape{background:#0b0b0b;color:#e8e8e8;padding:20px 32px;text-align:center;font-family:'Inter',sans-serif}
+
+/* ===== BLOCOS REUTILIZÁVEIS: imagem, cartão, grade, botão ===== */
+.img{background:var(--card);border:1px solid var(--linha);aspect-ratio:16/7;display:grid;place-items:center;margin:16px 0}
+.card,.destaque{display:block;background:var(--card);border:1px solid var(--linha);padding:20px;text-decoration:none}
+.destaque{margin-bottom:16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+input{width:100%;padding:12px;background:var(--card);color:var(--ink);border:1px solid var(--linha);font:inherit}
+.bolinhas{display:flex;gap:8px}.bolinhas button{width:16px;height:16px;border-radius:50%;border:0;background:var(--linha);cursor:pointer}.bolinhas [aria-current=true]{background:var(--accent-txt)}
+.btn{display:inline-block;padding:12px 24px;border:1px solid var(--accent-txt);color:var(--accent-txt);text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;background:none;cursor:pointer;font-size:1rem}
+
+/* ===== FAIXA DE ÚLTIMAS NOTÍCIAS (Resistência) ===== */
+.ticker{background:#5c0709;color:#fff;overflow:hidden;white-space:nowrap;margin:-32px -24px 24px}
+.ticker span{display:inline-block;padding:10px 0;animation:rola 30s linear infinite}
+@keyframes rola{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
+
+/* ===== TEMAS: cores e fontes de cada universo ===== */
+.gazeta{--bg:#d9d1c5;--ink:#151515;--card:#e9e1d4;--linha:#8a8175;--accent:#f3e6d8;--on-accent:#151515;--accent-txt:#151515;--sub-bg:#f3e6d8;--sub-ink:#151515;--titulo:'Playfair Display',serif}
+.resistencia{--bg:#07090c;--ink:#e8e8e8;--card:#12151a;--linha:#4a4f57;--accent:#7a0b10;--on-accent:#fff;--accent-txt:#ff5a60;--sub-bg:#14161a;--sub-ink:#e8e8e8}
+.fai{--bg:#1c1c1e;--ink:#ece6dc;--card:#26282c;--linha:#5a5d63;--accent:#d4a017;--on-accent:#1c1c1e;--accent-txt:#e0b030;--sub-bg:#d4a017;--sub-ink:#1c1c1e;--titulo:'JetBrains Mono',monospace}
+.cidadela{--bg:#0a1628;--ink:#e2e8f0;--card:#10233d;--linha:#2c4a70;--accent:#22d3ee;--on-accent:#04202a;--accent-txt:#22d3ee;--sub-bg:#10233d;--sub-ink:#e2e8f0}
+
+/* ===== LAYOUTS E DETALHES ===== */
+.duas-col{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.duas-col aside{display:grid;gap:16px;align-content:start}
+@media(max-width:720px){.duas-col{grid-template-columns:1fr}}
+.resposta{margin-left:32px}
+.selo{display:inline-block;border:2px solid var(--accent-txt);color:var(--accent-txt);padding:2px 12px;font-family:'Inter',sans-serif;font-weight:600}
+.ficha{display:flex;justify-content:space-between;border-bottom:1px solid var(--linha);padding:8px 0}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:0}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+
+/* ===== MAPA ISOMÉTRICO (Cidadela) ===== */
+.mapa-col{display:grid;grid-template-columns:3fr 1fr;gap:24px}
+.mapa-col aside{display:grid;gap:16px;align-content:start}
+@media(max-width:720px){.mapa-col{grid-template-columns:1fr}}
+.regiao,.pino{cursor:pointer;outline:none;transition:filter .15s}
+.regiao:hover,.regiao:focus-visible{filter:drop-shadow(0 0 14px var(--neon))}
+.regiao.ativa{filter:drop-shadow(0 0 24px var(--neon))}
+.pino:hover,.pino:focus-visible{filter:drop-shadow(0 0 8px #fff)}
