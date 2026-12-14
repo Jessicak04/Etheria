@@ -25,6 +25,7 @@ A plataforma reúne diferentes áreas, cada uma dedicada a uma parte do universo
 - React Router
 - CSS
 - SVG
+- HTML
 
 ## Executar localmente
 
