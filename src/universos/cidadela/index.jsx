@@ -398,7 +398,7 @@ export default function Cidadela() {
         {nivel === null ? (
 
           <div className="mapa-original">
-            <object
+            *<object
               type="image/svg+xml"
               data="/mapa-etheria.svg"
               aria-label="Mapa interativo de Etheria"
