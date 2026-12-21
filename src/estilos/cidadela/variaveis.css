@@ -1,0 +1,44 @@
+
+/* =========================================================
+   VARIÁVEIS — CIDADELA
+
+   Identidade visual inspirada no Sistema Inumano.
+   Centraliza cores, superfícies, bordas e efeitos.
+========================================================= */
+
+.cidadela {
+  /* FUNDOS */
+  --bg: #050914;
+  --card: #0b1425;
+  --panel: #091321;
+  --panel-deep: #060d18;
+  --sub-bg: #0a1729;
+
+  /* TEXTOS */
+  --ink: #e2edf8;
+  --sub-ink: #b5c9e8;
+  --text-muted: #8daac5;
+  --text-soft: #66839f;
+
+  /* IDENTIDADE CIANO */
+  --accent: #00cfff;
+  --accent-txt: #00cfff;
+  --accent-bright: #48e5ff;
+  --accent-soft: rgba(0, 207, 255, 0.08);
+  --accent-line: rgba(0, 207, 255, 0.28);
+  --accent-border: rgba(0, 207, 255, 0.45);
+  --accent-glow: rgba(0, 207, 255, 0.18);
+
+  /* BORDAS E SUPERFÍCIES */
+  --linha: #1c3854;
+  --line-soft: rgba(99, 125, 255, 0.12);
+
+  /* CORES DE CONTRASTE */
+  --on-accent: #041522;
+
+  /* TIPOGRAFIA */
+  --titulo: 'Rajdhani', sans-serif;
+
+  /* EFEITOS DOS MAPAS */
+  --neon: #00cfff;
+}

@@ -1,0 +1,342 @@
+
+/* =========================================================
+   ESTRUTURA — CIDADELA
+
+   Cabeçalho, logotipo, navegação, conteúdo e rodapé.
+   Inspirado na interface do Sistema Inumano.
+========================================================= */
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.cidadela .topo {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 24px 36px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #091426 0%,
+      #0c1d33 55%,
+      #0a1729 100%
+    );
+
+  border-bottom: 1px solid var(--accent-line);
+}
+
+/* Linha luminosa na parte inferior do cabeçalho. */
+.cidadela .topo::after {
+  content: '';
+
+  position: absolute;
+  bottom: -1px;
+  left: 36px;
+
+  width: 110px;
+  height: 1px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 8px var(--accent-glow);
+}
+
+/* Pequeno detalhe técnico no lado direito. */
+.cidadela .topo::before {
+  content: '';
+
+  position: absolute;
+  top: 50%;
+  right: 36px;
+
+  width: 72px;
+  height: 2px;
+
+  transform: translateY(-50%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--accent-border),
+      var(--accent)
+    );
+
+  opacity: 0.65;
+}
+
+/* Título principal. */
+.cidadela .topo h1 {
+  color: #e6f7ff;
+
+  font-family: var(--titulo);
+  font-size: 2.2rem;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Descrição abaixo do título. */
+.cidadela .topo p {
+  color: var(--text-muted);
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   LOGOTIPO
+========================================================= */
+
+.cidadela .logo {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 58px;
+  height: 58px;
+
+  border: 1px solid var(--accent-border);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 207, 255, 0.07),
+      rgba(0, 207, 255, 0.015)
+    );
+
+  box-shadow:
+    0 0 8px rgba(0, 207, 255, 0.12),
+    inset 0 0 10px rgba(0, 207, 255, 0.04);
+
+  /* Corte diagonal no canto superior direito. */
+  clip-path: polygon(
+    0 0,
+    78% 0,
+    100% 22%,
+    100% 100%,
+    0 100%
+  );
+}
+
+
+/* =========================================================
+   MENU GLOBAL — TROCA ENTRE UNIVERSOS
+========================================================= */
+
+.cidadela .global {
+  justify-content: flex-start;
+
+  padding: 0 24px;
+
+  background: #070e1a;
+  color: var(--text-muted);
+
+  border-bottom: 1px solid rgba(0, 207, 255, 0.12);
+}
+
+/* Links do menu. */
+.cidadela .global a {
+  position: relative;
+
+  padding: 15px 22px;
+
+  color: inherit;
+
+  font-size: 0.85rem;
+  letter-spacing: 0.7px;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Estado de hover. */
+.cidadela .global a:hover {
+  color: #ffffff;
+
+  background: rgba(0, 207, 255, 0.06);
+}
+
+/* Universo selecionado. */
+.cidadela .global a.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Indicador da opção selecionada. */
+.cidadela .global a.active::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 22px;
+  right: 22px;
+
+  height: 2px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 8px var(--accent-glow);
+}
+
+
+/* =========================================================
+   SUBMENU — SEÇÕES DA CIDADELA
+========================================================= */
+
+.cidadela .sub {
+  justify-content: flex-start;
+
+  padding: 0 24px;
+
+  background: var(--sub-bg);
+  color: var(--text-muted);
+
+  border-bottom: 1px solid rgba(0, 207, 255, 0.16);
+}
+
+/* Links do submenu. */
+.cidadela .sub a {
+  position: relative;
+
+  padding: 12px 18px;
+
+  color: inherit;
+
+  font-size: 0.82rem;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Estado de hover. */
+.cidadela .sub a:hover {
+  color: #ffffff;
+
+  background: rgba(0, 207, 255, 0.05);
+}
+
+/* Seção selecionada. */
+.cidadela .sub a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Indicador da seção selecionada. */
+.cidadela .sub a.active::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  right: 18px;
+
+  height: 1px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 6px var(--accent-glow);
+}
+
+
+/* =========================================================
+   ÁREA PRINCIPAL
+========================================================= */
+
+.cidadela main {
+  max-width: 1440px;
+  padding: 36px 32px;
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.cidadela .rodape {
+  background: #070e1a;
+  color: var(--text-soft);
+
+  border-top: 1px solid rgba(0, 207, 255, 0.16);
+
+  padding: 18px 32px;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE — ESTRUTURA
+========================================================= */
+
+@media (max-width: 720px) {
+
+  /* Cabeçalho. */
+  .cidadela .topo {
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .cidadela .topo h1 {
+    font-size: 1.8rem;
+  }
+
+  .cidadela .topo p {
+    font-size: 0.85rem;
+  }
+
+  /* Oculta o detalhe lateral para evitar sobreposição. */
+  .cidadela .topo::before {
+    display: none;
+  }
+
+  /* Logotipo. */
+  .cidadela .logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  /* Navegação. */
+  .cidadela .global,
+  .cidadela .sub {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .cidadela .global a,
+  .cidadela .sub a {
+    padding: 12px 10px;
+    font-size: 0.78rem;
+  }
+
+  /* Área principal. */
+  .cidadela main {
+    padding: 22px 14px;
+  }
+
+  /* Rodapé. */
+  .cidadela .rodape {
+    padding: 18px 14px;
+    text-align: center;
+  }
+}

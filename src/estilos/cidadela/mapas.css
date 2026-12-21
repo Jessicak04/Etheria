@@ -1,0 +1,262 @@
+
+/* =========================================================
+   MAPAS — CIDADELA
+
+   Área de visualização, molduras e elementos SVG.
+   Inspirado nos módulos técnicos do Sistema Inumano.
+========================================================= */
+
+
+/* =========================================================
+   DISTRIBUIÇÃO DO MAPA E PAINEL LATERAL
+========================================================= */
+
+.cidadela .mapa-col {
+  display: grid;
+
+  /* Mapa maior e painel lateral menor. */
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+
+  gap: 24px;
+  align-items: start;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 28px;
+}
+
+/* Permite que o conteúdo se ajuste à coluna. */
+.cidadela .mapa-col > * {
+  min-width: 0;
+}
+
+/* Organização dos cartões laterais. */
+.cidadela .mapa-col aside {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+  align-content: start;
+
+  width: 100%;
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   MOLDURA DOS MAPAS
+========================================================= */
+
+.cidadela .mapa-original {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 14px;
+
+  /* Fundo escuro com grade técnica discreta. */
+  background:
+    linear-gradient(
+      rgba(0, 207, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 207, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 207, 255, 0.055) 0%,
+      rgba(0, 207, 255, 0.015) 45%,
+      transparent 80%
+    ),
+    linear-gradient(
+      145deg,
+      #0b192b,
+      #07111f
+    );
+
+  background-size:
+    32px 32px,
+    32px 32px,
+    auto,
+    auto;
+
+  border: 1px solid var(--accent-line);
+
+  /* Recortes geométricos nos cantos. */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+
+  filter:
+    drop-shadow(0 0 7px rgba(0, 207, 255, 0.09));
+
+  transition:
+    filter 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   DETALHES TÉCNICOS DA MOLDURA
+========================================================= */
+
+/* Linha luminosa na parte superior. */
+.cidadela .mapa-original::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 24px;
+
+  width: 90px;
+  height: 2px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 8px rgba(0, 207, 255, 0.65);
+
+  z-index: 2;
+}
+
+/* Marcador vertical no canto inferior direito. */
+.cidadela .mapa-original::after {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+
+  width: 2px;
+  height: 48px;
+
+  background: var(--accent-border);
+
+  box-shadow:
+    0 0 7px rgba(0, 207, 255, 0.45);
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   MAPAS SVG INCORPORADOS
+========================================================= */
+
+/* Mapas do país e da Cidadela. */
+.cidadela .mapa-original object {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* SVG simplificado utilizado pelo MapaPontos.jsx. */
+.cidadela .mapa-original > svg {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+
+  background: transparent;
+  border-radius: 0;
+}
+
+/* Mapa externo utilizado pelo MapaZonaCinzenta.jsx. */
+.cidadela .mapa-original > object {
+  width: 100%;
+  height: 100%;
+  max-height: 80vh;
+
+  object-fit: contain;
+  border: 0;
+}
+
+
+/* =========================================================
+   REALCE DA ÁREA DE VISUALIZAÇÃO
+========================================================= */
+
+.cidadela .mapa-original:hover {
+  filter:
+    drop-shadow(0 0 11px rgba(0, 207, 255, 0.16));
+
+  border-color: rgba(0, 207, 255, 0.55);
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE DOS MAPAS
+========================================================= */
+
+@media (max-width: 1000px) and (min-width: 721px) {
+
+  .cidadela .mapa-col {
+    grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+    gap: 18px;
+  }
+
+  .cidadela .mapa-original {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 720px) {
+
+  .cidadela .mapa-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+
+    margin-top: 22px;
+  }
+
+  .cidadela .mapa-original {
+    min-height: 240px;
+    aspect-ratio: 4 / 3;
+
+    padding: 8px;
+  }
+
+  .cidadela .mapa-original::before {
+    left: 16px;
+    width: 65px;
+  }
+
+  .cidadela .mapa-original::after {
+    height: 32px;
+    bottom: 14px;
+  }
+
+  .cidadela .mapa-original > svg,
+  .cidadela .mapa-original > object {
+    max-height: 65vh;
+  }
+}

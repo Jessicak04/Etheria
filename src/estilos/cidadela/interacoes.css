@@ -1,0 +1,162 @@
+
+/* =========================================================
+   INTERAÇÕES — CIDADELA
+
+   Efeitos de seleção, hover, foco e animações.
+========================================================= */
+
+
+/* =========================================================
+   REGIÕES E PINOS DOS MAPAS
+========================================================= */
+
+.cidadela .regiao,
+.cidadela .pino {
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Brilho ao passar o mouse ou navegar pelo teclado. */
+.cidadela .regiao:hover,
+.cidadela .regiao:focus-visible {
+  filter: drop-shadow(0 0 14px var(--neon));
+}
+
+/* Região selecionada. */
+.cidadela .regiao.ativa {
+  filter: drop-shadow(0 0 24px var(--neon));
+}
+
+/* Destaque dos pinos. */
+.cidadela .pino:hover,
+.cidadela .pino:focus-visible {
+  filter: drop-shadow(0 0 8px #ffffff);
+}
+
+
+/* =========================================================
+   PONTOS DO MAPA SIMPLIFICADO
+========================================================= */
+
+.cidadela .mapa-original .pino {
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Brilho ao passar o mouse sobre um ponto. */
+.cidadela .mapa-original .pino:hover {
+  filter:
+    brightness(1.25)
+    drop-shadow(0 0 7px rgba(0, 207, 255, 0.8));
+}
+
+/* Destaque ao navegar pelos pontos com teclado. */
+.cidadela .mapa-original .pino:focus-visible {
+  outline: none;
+
+  filter:
+    brightness(1.3)
+    drop-shadow(0 0 9px rgba(0, 207, 255, 0.9));
+}
+
+
+/* =========================================================
+   ANIMAÇÃO DE ENTRADA DOS PAINÉIS
+========================================================= */
+
+.cidadela .card {
+  animation: cidadelaEntrada 0.35s ease both;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    filter 0.2s ease;
+}
+
+/* Movimento de entrada dos elementos. */
+@keyframes cidadelaEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Destaque discreto ao passar o mouse. */
+.cidadela .card:hover {
+  border-color: rgba(0, 207, 255, 0.55);
+}
+
+
+/* =========================================================
+   INTERAÇÃO DOS BOTÕES
+========================================================= */
+
+.cidadela .btn {
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Pequena elevação ao passar o mouse. */
+.cidadela .btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Resposta ao pressionar o botão. */
+.cidadela .btn:active {
+  transform: translateY(0);
+}
+
+/* Destaque de acessibilidade pelo teclado. */
+.cidadela .btn:focus-visible {
+  outline: 2px solid #00cfff;
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   INTERAÇÃO DA MOLDURA DOS MAPAS
+========================================================= */
+
+.cidadela .mapa-original {
+  transition:
+    border-color 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* Destaque suave ao passar o mouse. */
+.cidadela .mapa-original:hover {
+  border-color: rgba(0, 207, 255, 0.55);
+}
+
+
+/* =========================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .cidadela *,
+  .cidadela *::before,
+  .cidadela *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

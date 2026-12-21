@@ -1,0 +1,372 @@
+
+/* =========================================================
+   PAINÉIS — CIDADELA
+
+   Cartões, textos, botões e informações laterais.
+   Inspirado nos módulos geométricos do Sistema Inumano.
+========================================================= */
+
+
+/* =========================================================
+   TÍTULOS E TEXTOS DAS PÁGINAS
+========================================================= */
+
+.cidadela main h2 {
+  color: #e6f7ff;
+
+  font-family: var(--titulo);
+  font-size: 1.9rem;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  margin-bottom: 10px;
+}
+
+/* Pequeno detalhe abaixo do título. */
+.cidadela main h2::after {
+  content: '';
+
+  display: block;
+
+  width: 48px;
+  height: 2px;
+
+  margin-top: 9px;
+
+  background: var(--accent);
+
+  box-shadow: 0 0 7px var(--accent-glow);
+}
+
+/* Textos descritivos das páginas. */
+.cidadela main > p {
+  color: #a5bad0;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   CARTÕES E PAINÉIS
+========================================================= */
+
+.cidadela .card {
+  position: relative;
+  isolation: isolate;
+
+  padding: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #0d1c30 0%,
+      #091526 100%
+    );
+
+  border: 1px solid var(--accent-line);
+
+  /* Recortes geométricos nos cantos. */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+
+  box-shadow:
+    inset 0 0 18px rgba(0, 207, 255, 0.025);
+
+  filter:
+    drop-shadow(0 0 5px rgba(0, 207, 255, 0.07));
+
+  transition:
+    filter 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Linha luminosa na parte superior do painel. */
+.cidadela .card::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 20px;
+
+  width: 54px;
+  height: 2px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 7px rgba(0, 207, 255, 0.65);
+}
+
+/* Pequeno detalhe geométrico no canto inferior. */
+.cidadela .card::after {
+  content: '';
+
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+
+  width: 26px;
+  height: 2px;
+
+  background: var(--accent-border);
+
+  box-shadow:
+    0 0 5px rgba(0, 207, 255, 0.2);
+}
+
+/* Títulos dos cartões. */
+.cidadela .card h3 {
+  color: #eaf7ff;
+
+  font-family: var(--titulo);
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+
+  margin: 0 0 14px;
+}
+
+/* Textos internos dos cartões. */
+.cidadela .card p {
+  color: #b5c9e8;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.91rem;
+  line-height: 1.65;
+
+  margin: 0 0 12px;
+}
+
+/* Informações secundárias. */
+.cidadela .card small {
+  color: #7f9bb9;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+}
+
+/* Informações importantes. */
+.cidadela .card strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Categoria do ponto de interesse. */
+.cidadela .card > small:first-child {
+  display: inline-block;
+
+  margin-bottom: 8px;
+
+  font-family: var(--titulo);
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* Mensagens de locais bloqueados. */
+.cidadela .card p small {
+  color: #8da4bd;
+}
+
+
+/* =========================================================
+   PAINEL LATERAL
+========================================================= */
+
+.cidadela .mapa-col aside {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+  align-content: start;
+
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Cartões acompanham a largura disponível. */
+.cidadela .mapa-col aside .card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Títulos dos cartões laterais. */
+.cidadela .mapa-col aside .card h3 {
+  margin: 0 0 14px;
+
+  color: #eaf7ff;
+
+  font-family: var(--titulo);
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+}
+
+/* Textos dos cartões laterais. */
+.cidadela .mapa-col aside .card p {
+  color: #b5c9e8;
+
+  font-size: 0.91rem;
+  line-height: 1.65;
+
+  margin: 0 0 12px;
+}
+
+/* Informações secundárias dos cartões laterais. */
+.cidadela .mapa-col aside .card small {
+  color: #7f9bb9;
+
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.cidadela .btn {
+  position: relative;
+
+  padding: 11px 22px;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(0, 207, 255, 0.09),
+      rgba(0, 207, 255, 0.025)
+    );
+
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  /* Corte geométrico no canto superior direito. */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    0 100%
+  );
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Estado de hover. */
+.cidadela .btn:hover {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(0, 207, 255, 0.2),
+      rgba(0, 207, 255, 0.07)
+    );
+
+  filter:
+    drop-shadow(0 0 6px rgba(0, 207, 255, 0.3));
+
+  transform: translateY(-2px);
+}
+
+/* Estado pressionado. */
+.cidadela .btn:active {
+  background: rgba(0, 207, 255, 0.24);
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   ESPAÇO DE IMAGENS DOS PONTOS DE INTERESSE
+========================================================= */
+
+.cidadela .img {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #10243a,
+      #081321
+    );
+
+  border: 1px solid var(--accent-line);
+
+  color: #7895b2;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+
+  margin: 18px 0;
+}
+
+/* Linha luminosa na parte inferior da imagem. */
+.cidadela .img::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 207, 255, 0.65),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   INTERAÇÃO DOS PAINÉIS
+========================================================= */
+
+.cidadela .card:hover {
+  border-color: rgba(0, 207, 255, 0.55);
+
+  background:
+    linear-gradient(
+      145deg,
+      #10223a 0%,
+      #0b192c 100%
+    );
+
+  filter:
+    drop-shadow(0 0 8px rgba(0, 207, 255, 0.15));
+}
+

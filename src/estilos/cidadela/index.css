@@ -1,0 +1,25 @@
+/* =========================================================
+   CIDADELA — IMPORTAÇÃO DOS ESTILOS
+   Reúne os arquivos responsáveis pela identidade visual.
+========================================================= */
+
+/* Variáveis de cores e tipografia. */
+@import './variaveis.css';
+
+/* Cabeçalho, navegação, conteúdo e rodapé. */
+@import './estrutura.css';
+
+/* Cartões, painéis e botões. */
+@import './paineis.css';
+
+/* Mapas e áreas de visualização. */
+@import './mapas.css';
+
+/* Legendas e indicadores. */
+@import './legendas.css';
+
+/* Interações, transições e animações. */
+@import './interacoes.css';
+
+/* Ajustes para diferentes tamanhos de tela. */
+@import './responsividade.css';
