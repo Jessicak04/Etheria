@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1671 941" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="PainelInformações">
+        <path id="BordaRegiaoSelecionada" d="M1261.068,365.442L1274.619,351.281L1534.098,351.281L1565.202,318.281" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
+        <path id="BordaInformações" d="M1246.034,302.798L1572.717,302.798L1594.083,323.05L1594.083,685.277L1569.477,711.323L1265.569,711.323L1246.034,693.053L1246.034,302.798Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
+        <path id="Linha-separação" affinity:id="Linha separação" d="M1261.068,601.713L1576.794,601.713" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
+    </g>
+</svg>

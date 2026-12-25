@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1671 941" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="Monitor">
+        <path id="DetalheInterno" d="M1574.373,226.545L1589.632,210.376L1605.505,210.376L1638.386,243.184L1638.386,503.566L1629.499,513.638L1629.499,251.9L1602.351,226.545L1574.373,226.545Z" style="fill:rgb(0,207,255);"/>
+        <g id="Retangulo-9" affinity:id="Retangulo 9" transform="matrix(0.879939,0,0,1,-1239.095611,-23.39812)">
+            <path d="M1568.441,207.631L1591.893,207.631L1559.752,235.986L1535.907,235.986L1568.441,207.631Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <g id="Retangulo-8" affinity:id="Retangulo 8" transform="matrix(0.879939,0,0,1,-1211.643856,-23.39812)">
+            <path d="M1568.441,207.631L1591.893,207.631L1559.752,235.986L1535.907,235.986L1568.441,207.631Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <g id="Retangulo-7" affinity:id="Retangulo 7" transform="matrix(0.879939,0,0,1,-258.59779,598.618615)">
+            <path d="M1569.368,207.631L1586.951,207.631L1566.318,225.9L1547.937,225.9L1569.368,207.631Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <g id="Retangulo-6" affinity:id="Retangulo 6" transform="matrix(0.879939,0,0,1,-236.311213,598.618615)">
+            <path d="M1569.368,207.631L1586.951,207.631L1566.318,225.9L1547.937,225.9L1569.368,207.631Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <g id="Retangulo-5" affinity:id="Retangulo 5" transform="matrix(0.879939,0,0,1,-212.937486,598.618615)">
+            <path d="M1569.368,207.631L1586.951,207.631L1566.318,225.9L1547.937,225.9L1569.368,207.631Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <path id="Retangulo-4" affinity:id="Retangulo 4" d="M1564.808,210.376L1582.645,210.376L1566.397,226.545L1548.648,226.545L1564.808,210.376Z" style="fill:rgb(0,207,255);"/>
+        <g id="Retangulo-3" affinity:id="Retangulo 3" transform="matrix(1,0,0,1,-24.973363,0)">
+            <path d="M1564.808,210.376L1582.645,210.376L1566.397,226.545L1548.648,226.545L1564.808,210.376Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <g id="Retangulo-2" affinity:id="Retangulo 2" transform="matrix(1,0,0,1,-49.946726,0)">
+            <path d="M1564.808,210.376L1582.645,210.376L1566.397,226.545L1548.648,226.545L1564.808,210.376Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <g id="Retangulo-1" affinity:id="Retangulo 1" transform="matrix(1,0,0,1,-73.308904,0)">
+            <path d="M1564.808,210.376L1582.645,210.376L1566.397,226.545L1548.648,226.545L1564.808,210.376Z" style="fill:rgb(0,207,255);"/>
+        </g>
+        <path id="DetalheBordaExterna" d="M99.057,176.188L132.233,176.735L66.577,243.599L66.577,320.13L59.327,330.603L59.327,585.976L72.942,599.49L72.942,697.772L66.577,705.828L66.577,787.032L102.587,823.445L201.837,823.445L215.087,833.757L434.531,833.757L437.499,838.228L90.948,838.228L51.117,798.42L51.117,224.836L99.057,176.188Z" style="fill:rgb(0,207,255);"/>
+        <path id="Bordaexterna" d="M110.4,164.891L471.501,164.891L479.775,171.645L549.005,171.645L563.166,184.233L1276.922,184.233L1293.443,200.754L1612.842,200.754L1646.67,233.009L1646.67,801.815L1608.147,838.228L1246.252,838.228L1227.563,853.402L451.705,853.402L435.999,838.228L89.991,838.228L51.117,798.323L51.117,223.933L110.4,164.891Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
+        <path id="DetalheBordaInterna" d="M1612.896,720.969L1619.764,726.775L1619.764,790.227L1581.793,826.961L1547.786,826.961L1556.91,815.384L1574.373,815.384L1612.896,778.8L1612.896,720.969Z" style="fill:rgb(0,207,255);"/>
+        <path id="Bordainterna" d="M1226.071,823.445L1555.213,823.445L1548.433,826.724L1583.032,826.961L1619.527,791.651L1619.764,727.667L1612.891,721.031L1613.128,281.197L1583.743,251.1L1158.503,251.1L1140.966,233.327L142.632,233.327L92.293,277.739L92.293,776.691L123.245,806.25L213.819,806.25L225.242,817.222L1101.69,817.232L1118.677,800.599L1140.963,800.463" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
+    </g>
+</svg>

@@ -35,8 +35,7 @@ export const T = {
     candidatura: 'As próximas datas para se candidatar serão divulgadas aqui. ' + lorem,
   },
   cidadela: {
-    nome: 'Cidadela',
-    sub: 'Governo da Cidadela | Departamento de planejamento urbano | Mapa oficial da metrópole',
+    nome: 'ETHERIA',
     rodape: 'Governo da Cidadela',
   },
 }

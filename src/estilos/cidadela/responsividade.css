@@ -246,3 +246,37 @@
     padding: 15px;
   }
 }
+
+
+@media (max-width: 720px) {
+  .cidadela .topo {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cidadela .global {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .cidadela .global a {
+    flex-shrink: 0;
+    padding: 14px 16px;
+  }
+
+  .cidadela .sub {
+    overflow-x: auto;
+    gap: 18px;
+  }
+
+  .cidadela .sub a {
+    flex-shrink: 0;
+  }
+
+  .cidadela .conteudo-principal {
+    width: 92%;
+    padding: 22px 0;
+  }
+}
+

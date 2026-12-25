@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1671 941" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="SistemaOnline" transform="matrix(5.250302,0,0,5.250302,-7017.232679,7.740986)">
+        <g>
+            <g id="Retangulo-1" affinity:id="Retangulo 1" transform="matrix(1,0,0,1,0,-1)">
+                <path d="M1543.467,126.554L1560.615,126.554L1541.693,145.644L1524.123,145.644L1543.467,126.554Z" style="fill:rgb(0,207,255);"/>
+            </g>
+            <g id="Retangulo-2" affinity:id="Retangulo 2" transform="matrix(1,0,0,1,23.523344,0)">
+                <path d="M1543.467,126.554L1560.615,126.554L1541.693,145.644L1524.123,145.644L1543.467,126.554Z" style="fill:rgb(0,207,255);"/>
+            </g>
+            <g id="Retangulo-3" affinity:id="Retangulo 3" transform="matrix(1,0,0,1,46.72445,0)">
+                <path d="M1543.467,126.554L1560.615,126.554L1541.693,145.644L1524.123,145.644L1543.467,126.554Z" style="fill:rgb(0,207,255);"/>
+            </g>
+            <g id="Retangulo-4" affinity:id="Retangulo 4" transform="matrix(1,0,0,1,68.958844,0)">
+                <path d="M1543.467,126.554L1560.615,126.554L1541.693,145.644L1524.123,145.644L1543.467,126.554Z" style="fill:rgb(0,207,255);"/>
+            </g>
+        </g>
+        <path id="Borda" d="M1346.033,63.916L1346.033,101.124L1364.965,121.264L1536.154,121.264L1539.747,118.084L1629.522,118.229L1645.312,101.124L1644.909,53.292L1621.949,30.635L1380.271,30.635L1346.033,63.916Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
+        <g id="Circulo-" affinity:id="Circulo ">
+            <g id="Borda-circulo-externa" affinity:id="Borda circulo externa" transform="matrix(0.865682,0,0,0.861182,189.977509,8.594172)">
+                <circle cx="1404.537" cy="57.757" r="11.652" style="fill:none;stroke:rgb(0,207,255);stroke-width:3.47px;"/>
+            </g>
+            <g id="Circulo-interno" affinity:id="Circulo interno" transform="matrix(0.59292,0,0,0.59292,573.377276,24.130449)">
+                <circle cx="1404.537" cy="57.757" r="11.652" style="fill:rgb(0,207,255);">
+                    <animate
+                        attributeName="opacity"
+                        values="0.85;1;0.85"
+                        dur="3s"
+                        repeatCount="indefinite"
+                    />
+                    <animate
+                        attributeName="fill"
+                        values="#00CFFF;#70E8FF;#00CFFF"
+                        dur="3s"
+                        repeatCount="indefinite"
+                    />
+                </circle>
+            </g>
+        </g>
+    </g>
+</svg>

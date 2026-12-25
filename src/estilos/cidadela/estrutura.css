@@ -2,9 +2,34 @@
 /* =========================================================
    ESTRUTURA — CIDADELA
 
-   Cabeçalho, logotipo, navegação, conteúdo e rodapé.
-   Inspirado na interface do Sistema Inumano.
+   Cabeçalho, identidade visual, navegação, conteúdo e rodapé.
 ========================================================= */
+
+
+/* =========================================================
+   IDENTIDADE VISUAL
+========================================================= */
+
+.site.cidadela {
+  --cor-fundo: #050914;
+  --cor-painel: #0B1425;
+  --cor-painel-secundario: #10243A;
+  --cor-destaque: #00CFFF;
+  --cor-destaque-secundaria: #637DFF;
+  --cor-texto: #E2EDF8;
+  --cor-texto-secundario: #B5C9E8;
+
+  min-height: 100vh;
+  color: var(--cor-texto);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(0, 207, 255, 0.07),
+      transparent 55%
+    ),
+    var(--cor-fundo);
+}
 
 
 /* =========================================================
@@ -17,179 +42,288 @@
 
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 16px;
 
-  padding: 24px 36px;
+  min-height: 110px;
+  padding: 12px 3%;
 
   background:
     linear-gradient(
       110deg,
-      #091426 0%,
-      #0c1d33 55%,
-      #0a1729 100%
+      #0B1425,
+      #0A192B 60%,
+      #0B1425
     );
 
-  border-bottom: 1px solid var(--accent-line);
+  border-bottom: 1px solid rgba(0, 207, 255, 0.28);
 }
 
-/* Linha luminosa na parte inferior do cabeçalho. */
+/* Linha luminosa inferior. */
 .cidadela .topo::after {
   content: '';
 
   position: absolute;
   bottom: -1px;
-  left: 36px;
+  left: 4%;
 
-  width: 110px;
-  height: 1px;
-
-  background: var(--accent);
-
-  box-shadow:
-    0 0 8px var(--accent-glow);
-}
-
-/* Pequeno detalhe técnico no lado direito. */
-.cidadela .topo::before {
-  content: '';
-
-  position: absolute;
-  top: 50%;
-  right: 36px;
-
-  width: 72px;
+  width: 180px;
   height: 2px;
 
-  transform: translateY(-50%);
+  background: var(--cor-destaque);
 
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      var(--accent-border),
-      var(--accent)
-    );
+  box-shadow:
+    0 0 12px rgba(0, 207, 255, 0.6);
+}
 
-  opacity: 0.65;
+
+/* =========================================================
+   IDENTIDADE E LOGOTIPO
+========================================================= */
+
+.cidadela .topo-identidade {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.cidadela .logo {
+  display: block;
+
+  width: 150px;
+  height: 150px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 /* Título principal. */
-.cidadela .topo h1 {
-  color: #e6f7ff;
+.cidadela .topo-titulos h1 {
+  margin: 0;
 
-  font-family: var(--titulo);
-  font-size: 2.2rem;
+  color: var(--cor-texto);
+
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
   font-weight: 700;
 
-  letter-spacing: 2px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Descrição abaixo do título. */
-.cidadela .topo p {
-  color: var(--text-muted);
+/* Descrição opcional, caso seja utilizada novamente. */
+.cidadela .topo-titulos p {
+  margin: 3px 0 0;
+
+  color: var(--cor-texto-secundario);
 
   font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
+  font-size: 0.8rem;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
+
 
 
 /* =========================================================
-   LOGOTIPO
+   CABEÇALHO — CIDADELA
 ========================================================= */
 
-.cidadela .logo {
+.cidadela .topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-height: 110px;
+  padding: 12px 3%;
+}
+
+/* Identidade à esquerda */
+.cidadela .topo-identidade {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* Menu no espaço central */
+.cidadela .topo > .global {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 650px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+}
+
+/* Moldura do menu */
+.cidadela .menu-cidadela {
   position: relative;
 
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 650px;
+  flex: 1 1 auto;
 
-  width: 58px;
-  height: 58px;
+  margin: 0;
 
-  border: 1px solid var(--accent-border);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(0, 207, 255, 0.07),
-      rgba(0, 207, 255, 0.015)
-    );
-
-  box-shadow:
-    0 0 8px rgba(0, 207, 255, 0.12),
-    inset 0 0 10px rgba(0, 207, 255, 0.04);
-
-  /* Corte diagonal no canto superior direito. */
-  clip-path: polygon(
-    0 0,
-    78% 0,
-    100% 22%,
-    100% 100%,
-    0 100%
-  );
+  aspect-ratio: 800 / 105;
 }
 
-
-/* =========================================================
-   MENU GLOBAL — TROCA ENTRE UNIVERSOS
-========================================================= */
-
-.cidadela .global {
-  justify-content: flex-start;
-
-  padding: 0 24px;
-
-  background: #070e1a;
-  color: var(--text-muted);
-
-  border-bottom: 1px solid rgba(0, 207, 255, 0.12);
-}
-
-/* Links do menu. */
-.cidadela .global a {
-  position: relative;
-
-  padding: 15px 22px;
-
-  color: inherit;
-
-  font-size: 0.85rem;
-  letter-spacing: 0.7px;
-
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
-}
-
-/* Estado de hover. */
-.cidadela .global a:hover {
-  color: #ffffff;
-
-  background: rgba(0, 207, 255, 0.06);
-}
-
-/* Universo selecionado. */
-.cidadela .global a.active {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-/* Indicador da opção selecionada. */
-.cidadela .global a.active::after {
-  content: '';
-
+/* SVG da moldura */
+.cidadela .menu-cidadela-moldura {
   position: absolute;
-  bottom: 0;
-  left: 22px;
-  right: 22px;
+  inset: 0;
 
-  height: 2px;
+  display: block;
+  width: 100%;
+  height: 100%;
 
-  background: var(--accent);
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
 
-  box-shadow:
-    0 0 8px var(--accent-glow);
+/* Links */
+.cidadela .menu-cidadela-links {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  grid-template-columns: 33.5fr 14.4fr 24.9fr 27.2fr;
+  align-items: center;
+}
+
+.cidadela .topo .menu-cidadela-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 100%;
+  min-width: 0;
+  padding: 0 3px;
+
+  color: var(--cor-texto-secundario);
+  background: transparent;
+
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(0.72rem, 0.85vw, 0.95rem);
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.cidadela .topo .menu-cidadela-link:hover,
+.cidadela .topo .menu-cidadela-link.active {
+  color: var(--cor-destaque);
+  background: transparent;
+
+  text-shadow: 0 0 10px rgba(0, 207, 255, 0.45);
+}
+
+.cidadela .topo .menu-cidadela-link.active::after {
+  content: none;
+}
+
+/* Indicador à direita */
+.cidadela .sistema-status {
+  flex: 0 0 220px;
+  width: 220px;
+}
+
+
+/* =========================================================
+   INDICADOR DO SISTEMA
+========================================================= */
+
+.cidadela .sistema-status {
+  position: relative;
+
+  display: block;
+
+  width: 280px;
+  height: 158px;
+
+  flex: 0 0 280px;
+}
+
+/* SVG com a moldura e o círculo. */
+.cidadela .sistema-status img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 2px rgba(0, 207, 255, 0.35));
+}
+
+/* Área dos textos sobre a moldura. */
+.cidadela .sistema-informacoes {
+  position: absolute;
+
+  top: 33.4%;
+  left: 21.8%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  width: 42%;
+  text-align: center;
+}
+
+/* Texto de status. */
+.cidadela .sistema-titulo {
+  color: var(--cor-destaque);
+
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* Data do sistema. */
+.cidadela .sistema-data {
+  position: relative;
+
+  align-self: center;
+  margin: 2px 0 0;
+
+  width: max-content;
+  white-space: nowrap;
+
+  color: var(--cor-texto-secundario);
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
 }
 
 
@@ -198,43 +332,39 @@
 ========================================================= */
 
 .cidadela .sub {
-  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 24px;
 
-  padding: 0 24px;
+  min-height: 46px;
+  padding: 0 4%;
 
-  background: var(--sub-bg);
-  color: var(--text-muted);
+  background: var(--cor-painel);
 
-  border-bottom: 1px solid rgba(0, 207, 255, 0.16);
+  border-bottom: 1px solid rgba(0, 207, 255, 0.12);
 }
 
 /* Links do submenu. */
 .cidadela .sub a {
   position: relative;
 
-  padding: 12px 18px;
+  padding: 12px 0;
 
-  color: inherit;
+  color: var(--cor-texto-secundario);
 
+  font-family: 'Rajdhani', sans-serif;
   font-size: 0.82rem;
   font-weight: 500;
 
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
-}
-
-/* Estado de hover. */
-.cidadela .sub a:hover {
-  color: #ffffff;
-
-  background: rgba(0, 207, 255, 0.05);
-}
-
-/* Seção selecionada. */
-.cidadela .sub a.active {
-  color: var(--accent);
   text-decoration: none;
+
+  transition: color 180ms ease;
+}
+
+/* Hover e seção selecionada. */
+.cidadela .sub a:hover,
+.cidadela .sub a.active {
+  color: var(--cor-destaque);
 }
 
 /* Indicador da seção selecionada. */
@@ -243,15 +373,15 @@
 
   position: absolute;
   bottom: 0;
-  left: 18px;
-  right: 18px;
+  left: 0;
 
+  width: 100%;
   height: 1px;
 
-  background: var(--accent);
+  background: var(--cor-destaque);
 
   box-shadow:
-    0 0 6px var(--accent-glow);
+    0 0 6px rgba(0, 207, 255, 0.6);
 }
 
 
@@ -259,9 +389,11 @@
    ÁREA PRINCIPAL
 ========================================================= */
 
-.cidadela main {
-  max-width: 1440px;
-  padding: 36px 32px;
+.cidadela .conteudo-principal {
+  width: min(1600px, 94%);
+
+  margin: 0 auto;
+  padding: 32px 0;
 }
 
 
@@ -270,16 +402,39 @@
 ========================================================= */
 
 .cidadela .rodape {
-  background: #070e1a;
-  color: var(--text-soft);
+  padding: 22px 4%;
 
-  border-top: 1px solid rgba(0, 207, 255, 0.16);
+  color: var(--cor-texto-secundario);
+  background: #080F1D;
 
-  padding: 18px 32px;
+  border-top: 1px solid rgba(0, 207, 255, 0.2);
 
   font-family: 'Inter', sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.4px;
+  font-size: 0.78rem;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   ANIMAÇÕES
+========================================================= */
+
+/* Animação do sistema online. */
+@keyframes brilho-sistema {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 1px rgba(0, 207, 255, 0.2));
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 4px rgba(0, 207, 255, 0.5));
+  }
+}
+
+.cidadela .circulo-online {
+  animation: brilho-sistema 3s ease-in-out infinite;
 }
 
 
@@ -287,56 +442,158 @@
    RESPONSIVIDADE — ESTRUTURA
 ========================================================= */
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
 
-  /* Cabeçalho. */
   .cidadela .topo {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .cidadela .logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .cidadela .topo-identidade {
     gap: 12px;
-    padding: 18px 14px;
   }
 
-  .cidadela .topo h1 {
-    font-size: 1.8rem;
+  /* Menu passa para uma linha própria. */
+  .cidadela .topo > .global {
+    order: 3;
+
+    flex: 0 0 100%;
+    width: 100%;
   }
 
-  .cidadela .topo p {
-    font-size: 0.85rem;
+  .cidadela .menu-cidadela {
+    max-width: 100%;
   }
 
-  /* Oculta o detalhe lateral para evitar sobreposição. */
-  .cidadela .topo::before {
-    display: none;
+  .cidadela .sistema-status {
+    width: 220px;
+    height: 124px;
+    flex-basis: 220px;
+  }
+
+  .cidadela .menu-cidadela-link {
+    letter-spacing: 0.05em;
+    }
+  }
+
+
+  @media (max-width: 720px) {
+
+    /* Cabeçalho. */
+  .cidadela .topo {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-height: 145px;
+    padding: 10px 3%;
+
+    background:
+      linear-gradient(
+        110deg,
+        #0B1425,
+        #0A192B 60%,
+        #0B1425
+      );
+
+    border-bottom: 1px solid rgba(0, 207, 255, 0.28);
+  }
+
+  .cidadela .topo-identidade {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    min-width: 0;
+    flex: 0 0 auto;
   }
 
   /* Logotipo. */
   .cidadela .logo {
-    width: 46px;
-    height: 46px;
+    width: 96px;
+    height: 96px;
   }
 
-  /* Navegação. */
-  .cidadela .global,
+  /* Títulos. */
+  .cidadela .topo-titulos h1 {
+    font-size: 1.6rem;
+  }
+
+  .cidadela .topo-titulos p {
+    font-size: 0.7rem;
+  }
+
+  /* Menu gráfico. */
+  .cidadela .topo > .global {
+    order: 3;
+
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .cidadela .menu-cidadela {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 800 / 105;
+  }
+
+  .cidadela .menu-cidadela-link {
+    font-size: clamp(0.58rem, 2.2vw, 0.78rem);
+    letter-spacing: 0.02em;
+  }
+
+  /* Indicador do sistema. */
+  .cidadela .sistema-status {
+    width: 190px;
+    height: 107px;
+    flex-basis: 190px;
+  }
+
+  .cidadela .sistema-titulo {
+    font-size: 0.9rem;
+  }
+
+  .cidadela .sistema-data {
+    font-size: 0.68rem;
+  }
+
+  /* Submenu. */
   .cidadela .sub {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    padding: 10px;
+    gap: 14px;
+
+    padding: 8px 12px;
   }
 
-  .cidadela .global a,
   .cidadela .sub a {
-    padding: 12px 10px;
     font-size: 0.78rem;
   }
 
   /* Área principal. */
-  .cidadela main {
-    padding: 22px 14px;
+  .cidadela .conteudo-principal {
+    width: 94%;
+    padding: 22px 0;
   }
 
   /* Rodapé. */
   .cidadela .rodape {
     padding: 18px 14px;
-    text-align: center;
   }
 }
+
