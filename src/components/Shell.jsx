@@ -1,14 +1,9 @@
-
 import { NavLink } from 'react-router-dom'
 import { universos } from '../dados/textos'
 
 export default function Shell({
-  tema,
-  nome,
-  sub,
-  menu,
-  rodape,
-  children
+  tema, nome, sub,
+  menu, rodape, children
 }) {
   const base = import.meta.env.BASE_URL
 

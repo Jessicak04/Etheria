@@ -1,26 +1,269 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg
-  width="100%"
-  height="100%"
-  viewBox="515 25 800 105"
-  version="1.1"
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  xml:space="preserve"
-  xmlns:affinity="https://www.affinity.studio/"
-  style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"
->
+<svg width="100%" height="100%" viewBox="510 22 810 112" version="1.1"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;" xmlns:c2pa="http://c2pa.org/manifest">
+    <defs>
+        <linearGradient id="gradiente-vidro" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgb(40,70,150)" stop-opacity="0.85"/>
+            <stop offset="35%" stop-color="rgb(14,24,66)" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="rgb(5,9,28)" stop-opacity="0.92"/>
+        </linearGradient>
+        <path id="trilho" d="M526.812,122.696L613.864,33.748L1277.656,33.748L1309.616,60.951L1309.616,91.934L1277.617,122.696L526.812,122.696Z" pathLength="100"/>
+        <filter id="brilho-pontos" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="4" result="desfoque"/>
+            <feComponentTransfer in="desfoque" result="brilho-intenso">
+                <feFuncA type="linear" slope="2.5"/>
+            </feComponentTransfer>
+            <feMerge>
+                <feMergeNode in="brilho-intenso"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="brilho-rastro" x="-20%" y="-50%" width="140%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="desfoque"/>
+            <feMerge>
+                <feMergeNode in="desfoque"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="brilho-cidadela" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="desfoque"/>
+            <feMerge>
+                <feMergeNode in="desfoque"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <linearGradient id="gradiente-divisao" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgb(0,207,255)"/>
+            <stop offset="100%" stop-color="rgb(99,125,255)"/>
+        </linearGradient>
+    </defs>
     <g id="Menu">
-        <g id="Menu1" affinity:id="Menu">
-            <path id="Borda-Menu-Iluminada" affinity:id="Borda Menu Iluminada" d="M526.812,122.696L613.864,33.748L1277.656,33.748L1309.616,60.951L1309.616,91.934L1277.617,122.696L526.812,122.696Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
-            <g id="Divisão-2" affinity:id="Divisão 2" transform="matrix(1.095742,0,0,1,-108.100823,0)">
-                <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" style="fill:none;stroke:rgb(0,207,255);stroke-width:2.86px;"/>
+        <g id="Menu1">
+            <!-- Fundo de vidro -->
+            <path d="M526.812,122.696L613.864,33.748L1277.656,33.748L1309.616,60.951L1309.616,91.934L1277.617,122.696L526.812,122.696Z" style="fill:url(#gradiente-vidro);stroke:none;"/>
+            <!-- Borda HUD externa -->
+            <path d="M514.9,127.7L611.7,28.7L1279.6,28.7L1314.6,58.5L1314.6,94L1280.7,127.7Z" pathLength="100" style="fill:none;stroke:rgb(0,207,255);stroke-width:1px;stroke-opacity:0.35;stroke-dasharray:22 3 40 2 18 4 9 2;stroke-linecap:butt;"/>
+            <!-- Linha base -->
+            <path id="Borda-Menu-Iluminada" d="M526.812,122.696L613.864,33.748L1277.656,33.748L1309.616,60.951L1309.616,91.934L1277.617,122.696L526.812,122.696Z" style="fill:none;stroke:rgb(99,125,255);stroke-width:1.5px;filter:url(#brilho-cidadela);"/>
+
+            <!-- Caudas dos dois cometas: camadas sobrepostas formam o degradê -->
+            <g id="Rastros" fill="none" style="stroke-linecap:butt" filter="url(#brilho-rastro)">
+                <use xlink:href="#trilho" stroke="rgb(95,128,255)" stroke-width="0.82" stroke-opacity="0.0006" stroke-dasharray="18.00 32.00">
+                    <animate attributeName="stroke-dashoffset" values="18.00;-82.00" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(92,131,255)" stroke-width="0.86" stroke-opacity="0.0015" stroke-dasharray="17.70 32.30">
+                    <animate attributeName="stroke-dashoffset" values="17.70;-82.30" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(88,134,255)" stroke-width="0.90" stroke-opacity="0.0022" stroke-dasharray="17.40 32.60">
+                    <animate attributeName="stroke-dashoffset" values="17.40;-82.60" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(84,137,255)" stroke-width="0.94" stroke-opacity="0.0029" stroke-dasharray="17.10 32.90">
+                    <animate attributeName="stroke-dashoffset" values="17.10;-82.90" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(81,140,255)" stroke-width="0.99" stroke-opacity="0.0036" stroke-dasharray="16.80 33.20">
+                    <animate attributeName="stroke-dashoffset" values="16.80;-83.20" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(77,143,255)" stroke-width="1.04" stroke-opacity="0.0043" stroke-dasharray="16.50 33.50">
+                    <animate attributeName="stroke-dashoffset" values="16.50;-83.50" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(73,146,255)" stroke-width="1.09" stroke-opacity="0.0049" stroke-dasharray="16.20 33.80">
+                    <animate attributeName="stroke-dashoffset" values="16.20;-83.80" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(70,149,255)" stroke-width="1.14" stroke-opacity="0.0055" stroke-dasharray="15.90 34.10">
+                    <animate attributeName="stroke-dashoffset" values="15.90;-84.10" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(66,152,255)" stroke-width="1.20" stroke-opacity="0.0061" stroke-dasharray="15.60 34.40">
+                    <animate attributeName="stroke-dashoffset" values="15.60;-84.40" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(62,155,255)" stroke-width="1.26" stroke-opacity="0.0067" stroke-dasharray="15.30 34.70">
+                    <animate attributeName="stroke-dashoffset" values="15.30;-84.70" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(59,158,255)" stroke-width="1.32" stroke-opacity="0.0073" stroke-dasharray="15.00 35.00">
+                    <animate attributeName="stroke-dashoffset" values="15.00;-85.00" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(55,161,255)" stroke-width="1.38" stroke-opacity="0.0080" stroke-dasharray="14.70 35.30">
+                    <animate attributeName="stroke-dashoffset" values="14.70;-85.30" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(51,164,255)" stroke-width="1.44" stroke-opacity="0.0086" stroke-dasharray="14.40 35.60">
+                    <animate attributeName="stroke-dashoffset" values="14.40;-85.60" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(48,168,255)" stroke-width="1.51" stroke-opacity="0.0092" stroke-dasharray="14.10 35.90">
+                    <animate attributeName="stroke-dashoffset" values="14.10;-85.90" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(44,171,255)" stroke-width="1.58" stroke-opacity="0.0098" stroke-dasharray="13.80 36.20">
+                    <animate attributeName="stroke-dashoffset" values="13.80;-86.20" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(40,174,255)" stroke-width="1.64" stroke-opacity="0.0105" stroke-dasharray="13.50 36.50">
+                    <animate attributeName="stroke-dashoffset" values="13.50;-86.50" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(37,177,255)" stroke-width="1.71" stroke-opacity="0.0111" stroke-dasharray="13.20 36.80">
+                    <animate attributeName="stroke-dashoffset" values="13.20;-86.80" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(33,180,255)" stroke-width="1.78" stroke-opacity="0.0118" stroke-dasharray="12.90 37.10">
+                    <animate attributeName="stroke-dashoffset" values="12.90;-87.10" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(29,183,255)" stroke-width="1.85" stroke-opacity="0.0125" stroke-dasharray="12.60 37.40">
+                    <animate attributeName="stroke-dashoffset" values="12.60;-87.40" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(26,186,255)" stroke-width="1.93" stroke-opacity="0.0132" stroke-dasharray="12.30 37.70">
+                    <animate attributeName="stroke-dashoffset" values="12.30;-87.70" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(22,189,255)" stroke-width="2.00" stroke-opacity="0.0139" stroke-dasharray="12.00 38.00">
+                    <animate attributeName="stroke-dashoffset" values="12.00;-88.00" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(18,192,255)" stroke-width="2.08" stroke-opacity="0.0146" stroke-dasharray="11.70 38.30">
+                    <animate attributeName="stroke-dashoffset" values="11.70;-88.30" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(15,195,255)" stroke-width="2.15" stroke-opacity="0.0154" stroke-dasharray="11.40 38.60">
+                    <animate attributeName="stroke-dashoffset" values="11.40;-88.60" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(11,198,255)" stroke-width="2.23" stroke-opacity="0.0162" stroke-dasharray="11.10 38.90">
+                    <animate attributeName="stroke-dashoffset" values="11.10;-88.90" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(7,201,255)" stroke-width="2.31" stroke-opacity="0.0170" stroke-dasharray="10.80 39.20">
+                    <animate attributeName="stroke-dashoffset" values="10.80;-89.20" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(4,204,255)" stroke-width="2.38" stroke-opacity="0.0179" stroke-dasharray="10.50 39.50">
+                    <animate attributeName="stroke-dashoffset" values="10.50;-89.50" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(0,207,255)" stroke-width="2.46" stroke-opacity="0.0188" stroke-dasharray="10.20 39.80">
+                    <animate attributeName="stroke-dashoffset" values="10.20;-89.80" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(7,208,255)" stroke-width="2.55" stroke-opacity="0.0197" stroke-dasharray="9.90 40.10">
+                    <animate attributeName="stroke-dashoffset" values="9.90;-90.10" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(14,209,255)" stroke-width="2.63" stroke-opacity="0.0207" stroke-dasharray="9.60 40.40">
+                    <animate attributeName="stroke-dashoffset" values="9.60;-90.40" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(21,210,255)" stroke-width="2.71" stroke-opacity="0.0217" stroke-dasharray="9.30 40.70">
+                    <animate attributeName="stroke-dashoffset" values="9.30;-90.70" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(29,211,255)" stroke-width="2.79" stroke-opacity="0.0228" stroke-dasharray="9.00 41.00">
+                    <animate attributeName="stroke-dashoffset" values="9.00;-91.00" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(36,212,255)" stroke-width="2.88" stroke-opacity="0.0240" stroke-dasharray="8.70 41.30">
+                    <animate attributeName="stroke-dashoffset" values="8.70;-91.30" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(43,214,255)" stroke-width="2.96" stroke-opacity="0.0252" stroke-dasharray="8.40 41.60">
+                    <animate attributeName="stroke-dashoffset" values="8.40;-91.60" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(50,215,255)" stroke-width="3.05" stroke-opacity="0.0264" stroke-dasharray="8.10 41.90">
+                    <animate attributeName="stroke-dashoffset" values="8.10;-91.90" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(57,216,255)" stroke-width="3.13" stroke-opacity="0.0278" stroke-dasharray="7.80 42.20">
+                    <animate attributeName="stroke-dashoffset" values="7.80;-92.20" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(64,217,255)" stroke-width="3.22" stroke-opacity="0.0293" stroke-dasharray="7.50 42.50">
+                    <animate attributeName="stroke-dashoffset" values="7.50;-92.50" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(71,218,255)" stroke-width="3.31" stroke-opacity="0.0308" stroke-dasharray="7.20 42.80">
+                    <animate attributeName="stroke-dashoffset" values="7.20;-92.80" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(79,219,255)" stroke-width="3.40" stroke-opacity="0.0325" stroke-dasharray="6.90 43.10">
+                    <animate attributeName="stroke-dashoffset" values="6.90;-93.10" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(86,220,255)" stroke-width="3.48" stroke-opacity="0.0343" stroke-dasharray="6.60 43.40">
+                    <animate attributeName="stroke-dashoffset" values="6.60;-93.40" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(93,221,255)" stroke-width="3.57" stroke-opacity="0.0363" stroke-dasharray="6.30 43.70">
+                    <animate attributeName="stroke-dashoffset" values="6.30;-93.70" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(100,222,255)" stroke-width="3.66" stroke-opacity="0.0384" stroke-dasharray="6.00 44.00">
+                    <animate attributeName="stroke-dashoffset" values="6.00;-94.00" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(107,223,255)" stroke-width="3.76" stroke-opacity="0.0407" stroke-dasharray="5.70 44.30">
+                    <animate attributeName="stroke-dashoffset" values="5.70;-94.30" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(114,225,255)" stroke-width="3.85" stroke-opacity="0.0433" stroke-dasharray="5.40 44.60">
+                    <animate attributeName="stroke-dashoffset" values="5.40;-94.60" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(121,226,255)" stroke-width="3.94" stroke-opacity="0.0461" stroke-dasharray="5.10 44.90">
+                    <animate attributeName="stroke-dashoffset" values="5.10;-94.90" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(129,227,255)" stroke-width="4.03" stroke-opacity="0.0492" stroke-dasharray="4.80 45.20">
+                    <animate attributeName="stroke-dashoffset" values="4.80;-95.20" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(136,228,255)" stroke-width="4.13" stroke-opacity="0.0526" stroke-dasharray="4.50 45.50">
+                    <animate attributeName="stroke-dashoffset" values="4.50;-95.50" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(143,229,255)" stroke-width="4.22" stroke-opacity="0.0565" stroke-dasharray="4.20 45.80">
+                    <animate attributeName="stroke-dashoffset" values="4.20;-95.80" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(150,230,255)" stroke-width="4.32" stroke-opacity="0.0609" stroke-dasharray="3.90 46.10">
+                    <animate attributeName="stroke-dashoffset" values="3.90;-96.10" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(159,232,255)" stroke-width="4.41" stroke-opacity="0.0660" stroke-dasharray="3.60 46.40">
+                    <animate attributeName="stroke-dashoffset" values="3.60;-96.40" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(168,234,255)" stroke-width="4.51" stroke-opacity="0.0718" stroke-dasharray="3.30 46.70">
+                    <animate attributeName="stroke-dashoffset" values="3.30;-96.70" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(176,236,255)" stroke-width="4.60" stroke-opacity="0.0786" stroke-dasharray="3.00 47.00">
+                    <animate attributeName="stroke-dashoffset" values="3.00;-97.00" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(185,238,255)" stroke-width="4.70" stroke-opacity="0.0867" stroke-dasharray="2.70 47.30">
+                    <animate attributeName="stroke-dashoffset" values="2.70;-97.30" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(194,240,255)" stroke-width="4.80" stroke-opacity="0.0964" stroke-dasharray="2.40 47.60">
+                    <animate attributeName="stroke-dashoffset" values="2.40;-97.60" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(202,242,255)" stroke-width="4.90" stroke-opacity="0.1083" stroke-dasharray="2.10 47.90">
+                    <animate attributeName="stroke-dashoffset" values="2.10;-97.90" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(211,245,255)" stroke-width="5.00" stroke-opacity="0.1233" stroke-dasharray="1.80 48.20">
+                    <animate attributeName="stroke-dashoffset" values="1.80;-98.20" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(220,247,255)" stroke-width="5.10" stroke-opacity="0.1426" stroke-dasharray="1.50 48.50">
+                    <animate attributeName="stroke-dashoffset" values="1.50;-98.50" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(229,249,255)" stroke-width="5.20" stroke-opacity="0.1688" stroke-dasharray="1.20 48.80">
+                    <animate attributeName="stroke-dashoffset" values="1.20;-98.80" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(238,251,255)" stroke-width="5.30" stroke-opacity="0.2059" stroke-dasharray="0.90 49.10">
+                    <animate attributeName="stroke-dashoffset" values="0.90;-99.10" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(246,253,255)" stroke-width="5.40" stroke-opacity="0.2629" stroke-dasharray="0.60 49.40">
+                    <animate attributeName="stroke-dashoffset" values="0.60;-99.40" dur="8s" repeatCount="indefinite"/>
+                </use>
+                <use xlink:href="#trilho" stroke="rgb(255,255,255)" stroke-width="5.50" stroke-opacity="0.3615" stroke-dasharray="0.30 49.70">
+                    <animate attributeName="stroke-dashoffset" values="0.30;-99.70" dur="8s" repeatCount="indefinite"/>
+                </use>
             </g>
-            <g id="Divisão-1" affinity:id="Divisão 1" transform="matrix(1.095742,0,0,1,-306.975247,0)">
-                <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" style="fill:none;stroke:rgb(0,207,255);stroke-width:2.86px;"/>
+
+            <!-- Cabeças dos cometas -->
+            <circle r="4" fill="rgb(235,250,255)" filter="url(#brilho-pontos)">
+                <animateMotion dur="8s" begin="0s" repeatCount="indefinite">
+                    <mpath xlink:href="#Borda-Menu-Iluminada"/>
+                </animateMotion>
+            </circle>
+            <circle r="4" fill="rgb(235,250,255)" filter="url(#brilho-pontos)">
+                <animateMotion dur="8s" begin="-4s" repeatCount="indefinite">
+                    <mpath xlink:href="#Borda-Menu-Iluminada"/>
+                </animateMotion>
+            </circle>
+
+            <g id="Divisao-2" transform="matrix(1.095742,0,0,1,-108.100823,0)">
+                <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" style="fill:none;stroke:url(#gradiente-divisao);stroke-width:2.86px;"/>
+            </g>
+            <g id="Divisao-1" transform="matrix(1.095742,0,0,1,-306.975247,0)">
+                <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" style="fill:none;stroke:url(#gradiente-divisao);stroke-width:2.86px;"/>
             </g>
         </g>
-        <path id="Borda-Cidadela" affinity:id="Borda Cidadela" d="M544.85,113.532L615.883,41.644L783.044,41.644L783.044,51.211L771.967,61.281L772.224,93.589L748.806,113.532L544.85,113.532Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
-    </g>
-</svg>
+        <path d="M544.85,113.532L615.883,41.644L783.044,41.644L783.044,51.211L771.967,61.281L772.224,93.589L748.806,113.532Z" fill="rgb(0,207,255)" fill-opacity="0.08">
+            <animate attributeName="fill-opacity" values="0.06;0.22;0.06" dur="3.5s" repeatCount="indefinite"/>
+        </path>
+        <path id="Borda-Cidadela" d="M544.85,113.532L615.883,41.644L783.044,41.644L783.044,51.211L771.967,61.281L772.224,93.589L748.806,113.532L544.85,113.532Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:4px;filter:url(#brilho-cidadela);"/>
+        <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" transform="matrix(1.095742,0,0,1,-306.975247,0)" opacity="0" style="fill:none;stroke:rgb(190,240,255);stroke-width:4px;filter:url(#brilho-cidadela);">
+            <animate attributeName="opacity" values="1;0;0" keyTimes="0;0.18;1" dur="4s" begin="-2.026s" repeatCount="indefinite"/>
+        </path>
+        <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" transform="matrix(1.095742,0,0,1,-306.975247,0)" opacity="0" style="fill:none;stroke:rgb(190,240,255);stroke-width:4px;filter:url(#brilho-cidadela);">
+            <animate attributeName="opacity" values="1;0;0" keyTimes="0;0.18;1" dur="4s" begin="-1.795s" repeatCount="indefinite"/>
+        </path>
+        <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" transform="matrix(1.095742,0,0,1,-108.100823,0)" opacity="0" style="fill:none;stroke:rgb(190,240,255);stroke-width:4px;filter:url(#brilho-cidadela);">
+            <animate attributeName="opacity" values="1;0;0" keyTimes="0;0.18;1" dur="4s" begin="-1.065s" repeatCount="indefinite"/>
+        </path>
+        <path d="M1099.885,33.748L1129.088,61.209L1128.988,92.224L1100.045,122.696" transform="matrix(1.095742,0,0,1,-108.100823,0)" opacity="0" style="fill:none;stroke:rgb(190,240,255);stroke-width:4px;filter:url(#brilho-cidadela);">
+            <animate attributeName="opacity" values="1;0;0" keyTimes="0;0.18;1" dur="4s" begin="-2.755s" repeatCount="indefinite"/>
+        </path>
+    </g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyZjBmZTBmZS1hZGYwLTRiZGEtOWYzMi0zZWFhYzI4Y2QxYTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKegOC5HP8fJvvLOnoI3qO0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZWM5YWJkOC1mYzk2LTQ4MjQtYjNiNS0zYTE4ZmYyOGE3ODBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoEq9vOn5PGM2CsGuGZN8s6gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglTUBY+hTAegSfxssIJhwDOsggeGCViU/8nrxbWpxC/CkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKgerpU5xbbz4lSIEIm4DuwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIq5EW5n1n1tlPJNfWlPqjLcUWmgxByBVCGzswRZKThvZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVxqZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJmMGZlMGZlLWFkZjAtNGJkYS05ZjMyLTNlYWFjMjhjZDFhNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJlNzg5YTY3LWJkYjAtNDIzZi05MWE3LWE0MTYzN2M4ZTFiN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCVNQFj6FMB6BJ/GywgmHAM6yCB4YJWJT/yevFtanEL8KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/yQpQsw3RYK9g1C2zwT9wu7zJ/cXA8hYatluEEphpFKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkNADyE9QisSUocldZC67DzFVyGZKq3z7P2bJ1rDSUqh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBD6owWZZzIz4DCQwXljnF1AJ6eQSe3ftd+yYd5S9FcAanFYKoF0r4btQK1/EX4kw0qmys4Q/nTXTzsxqjkzSIU=</c2pa:manifest></metadata></svg>
