@@ -17,3 +17,5 @@
   font-weight: 700;
   text-anchor: middle;
 }
+
+.cidadela .escala rect { fill: rgba(6, 13, 27, 0.92); }

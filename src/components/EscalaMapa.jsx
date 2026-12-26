@@ -15,7 +15,10 @@ export default function EscalaMapa({ nivel }) {
       {/* Cada número fica centralizado no seu traço */}
       <path d="M20,30H180M20,20V31M100,23V31M180,20V31" />
       {marcas.map((m, i) => (
-        <text key={m} x={20 + i * 80} y="14">{m}</text>
+        <g key={m}>
+          <rect x={5 + i * 80} y="1" width="30" height="17" rx="2" />
+          <text x={20 + i * 80} y="14">{m}</text>
+        </g>
       ))}
     </svg>
   )

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { pais } from '../../../dados/mapas'
-import { areaMapa, contornos } from '../../../dados/contornosEtheria'
-import Cadeado from '../../../components/cadeado'
+import { pais, estados, tiposPino } from '../../../dados/mapas'
+import * as etheria from '../../../dados/contornosEtheria'
+import * as cidadela from '../../../dados/contornosCidadela'
+import * as zonaCinzenta from '../../../dados/contornosZonaCinzenta'
+import Cadeado from '../../../components/Cadeado'
 import EscalaMapa from '../../../components/EscalaMapa'
 import '../../../estilos/cidadela/metropole.css'
 
@@ -10,11 +12,65 @@ const PALCO = { x: 40, y: 150, w: 1620, h: 718 }
 const INTERIOR = 'M143,233H1141L1159,251H1584L1613,281V791L1583,823H1119L1102,817H225L214,806H123L92,777V278Z'
 const EXTERIOR = 'M110,165H471L480,172H549L563,184H1277L1293,201H1613L1647,233V802L1608,838H1246L1228,853H452L436,838H90L51,798V224Z'
 const FICHA = { x: 1190, y: 292, w: 385 }
-const AVISO = 'Nenhum personagem acessou esta área ainda'
 
-const [vx, vy, vw, vh] = areaMapa
-const meio = [vx + vw / 2, vy + vh / 2]
-const ESCALA_BASE = Math.min(1150 / vw, 480 / vh)
+// Números fictícios. Se preferir, mova-os para o dados/mapas.js.
+const POPULACAO = {
+  'ether': '12.400.000',
+  'arkan': '5.240.000',
+  'cidadela': '4.870.000',
+  'central': '3.150.000',
+  'zona-fria': '2.680.000',
+  'brook-west': '1.420.000',
+  'porto-sombrio': '440.000',
+}
+
+// As três listras inferiores do visor-mapa.svg.
+const LISTRA = 'M1122.4,806.3H1137.8L1119.7,824.5H1103.5Z'
+
+// Pontos de interesse com desenho no mapa da Zona Cinzenta.
+const locais = zonaCinzenta.contornos.map(({ id }) => ({
+  ...estados.cidadela.pinos.find(p => p.nome === id),
+  id,
+}))
+
+// O que muda entre um nível e outro. O visor é o mesmo.
+const MAPAS = {
+  pais: {
+    titulo: 'Mapa de Etheria',
+    arquivo: 'mapa-etheria.svg',
+    imagem: [1920, 1080],
+    desenho: etheria,
+    etiqueta: 'Região selecionada',
+    regioes: pais.regioes,
+    liberada: r => Boolean(r.estado),
+  },
+  cidadela: {
+    titulo: 'Mapa da Cidadela',
+    arquivo: 'mapa-cidadela.svg',
+    imagem: [1920, 1080],
+    desenho: cidadela,
+    etiqueta: 'Região selecionada',
+    voltar: 'Voltar a Etheria',
+    regioes: estados.cidadela.regioes,
+    // Só a Zona Cinzenta tem mapa pronto por enquanto.
+    liberada: r => r.id === 'zonas-cinzentas',
+    total: estados.cidadela.resumo?.find(([chave]) => chave === 'População total')?.[1],
+  },
+  pontos: {
+    titulo: 'Zona Cinzenta',
+    arquivo: 'mapa-zonacinzenta.svg',
+    imagem: [1672, 941],
+    desenho: zonaCinzenta,
+    etiqueta: 'Local selecionado',
+    voltar: 'Voltar à Cidadela',
+    regioes: locais,
+    liberada: r => !r.bloqueado,
+  },
+}
+
+// Duração da transição entre mapas (ms).
+const SAIDA = 750
+const ENTRADA = 1400
 
 const recurso = nome => `${import.meta.env.BASE_URL}${nome}`
 const pct = (valor, total) => `${(valor / total) * 100}%`
@@ -76,29 +132,55 @@ function Decodificar({ texto, atraso = 0 }) {
   )
 }
 
-function Ficha({ r, onAbrir, style }) {
+function Ficha({ r, etiqueta, liberada, onAbrir, style }) {
+  const tipo = tiposPino[r.tipo]
+  // Local bloqueado não mostra detalhes.
+  const oculto = tipo && !liberada
+  const texto = oculto
+    ? 'Será liberado conforme a campanha avança.'
+    : r.info ?? r.texto
+
   return (
     <aside className="metro-ficha" style={style} aria-live="polite">
       <div className="metro-ficha-corpo">
-        <p className="metro-etiqueta">Região selecionada</p>
+        <p className="metro-etiqueta">{etiqueta}</p>
+        {tipo && (
+          <p className="metro-tipo" style={{ color: tipo.cor }}>{tipo.nome}</p>
+        )}
         <h3><Decodificar texto={r.nome} /></h3>
-        <p><Decodificar texto={r.info} atraso={250} /></p>
+        <p><Decodificar texto={texto} atraso={250} /></p>
 
-        <div className="metro-populacao">
-          <svg viewBox="0 0 48 36" aria-hidden="true">
-            <circle cx="24" cy="9" r="8" />
-            <path d="M10 36v-5c0-8 6-12 14-12s14 4 14 12v5Z" />
-            <circle cx="7" cy="13" r="5" />
-            <path d="M0 32v-3c0-6 3-8 9-8-2 3-3 6-3 11Z" />
-            <circle cx="41" cy="13" r="5" />
-            <path d="M48 32v-3c0-6-3-8-9-8 2 3 3 6 3 11Z" />
-          </svg>
-          <span>População</span>
-          <strong><Decodificar texto={r.populacao} atraso={600} /></strong>
-        </div>
+        {tipo && !oculto && (
+          <>
+            <div className="metro-foto" role="img" aria-label={`Foto de ${r.nome}`}>Foto</div>
+            <p><strong>Curiosidade:</strong> {r.curiosidade}</p>
+          </>
+        )}
 
-        {r.estado && (
-          <button className="btn" onClick={() => onAbrir(r.id)}>
+        {r.populacao && (
+          <div className="metro-populacao">
+            <svg viewBox="0 0 48 36" aria-hidden="true">
+              <circle cx="24" cy="9" r="8" />
+              <path d="M10 36v-5c0-8 6-12 14-12s14 4 14 12v5Z" />
+              <circle cx="7" cy="13" r="5" />
+              <path d="M0 32v-3c0-6 3-8 9-8-2 3-3 6-3 11Z" />
+              <circle cx="41" cy="13" r="5" />
+              <path d="M48 32v-3c0-6-3-8-9-8 2 3 3 6 3 11Z" />
+            </svg>
+            <span>População</span>
+            <strong><Decodificar texto={POPULACAO[r.id] ?? r.populacao} atraso={600} /></strong>
+          </div>
+        )}
+
+        {/* Mesmo lugar e formato para liberado e bloqueado */}
+        {!liberada && (
+          <p className="metro-acao bloqueada" role="status">
+            <Cadeado tamanho={18} />
+            Área bloqueada
+          </p>
+        )}
+        {liberada && onAbrir && (
+          <button className="btn metro-acao" onClick={() => onAbrir(r.id)}>
             Abrir mapa
           </button>
         )}
@@ -107,18 +189,35 @@ function Ficha({ r, onAbrir, style }) {
   )
 }
 
-export default function MapaMetropole({ sel, onSel, onAbrir }) {
+export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) {
+  const config = MAPAS[nivel ?? 'pais']
+  const { regioes, liberada } = config
+  const { areaMapa, contornos } = config.desenho
+
+  const [vx, vy, vw, vh] = areaMapa
+  const meio = [vx + vw / 2, vy + vh / 2]
+  const ESCALA_BASE = Math.min(1150 / vw, 480 / vh)
+
   const estreita = useTelaEstreita()
-  const regiao = pais.regioes.find(r => r.id === sel)
+  const regiao = regioes.find(r => r.id === sel)
   const contorno = contornos.find(c => c.id === sel)
 
-  const [zoomId, setZoomId] = useState(null)
+  // "montando" ao entrar no mapa, "saindo" antes de trocar.
+  const [fase, setFase] = useState(() => (semMovimento() ? null : 'montando'))
+  const saindo = fase === 'saindo'
+  const montando = fase === 'montando'
   const esperaClique = useRef(null)
-  const esperaZoom = useRef(null)
+  const esperaTroca = useRef(null)
+
+  useEffect(() => {
+    if (!montando) return
+    const fim = setTimeout(() => setFase(null), ENTRADA)
+    return () => clearTimeout(fim)
+  }, [montando])
 
   useEffect(() => () => {
     clearTimeout(esperaClique.current)
-    clearTimeout(esperaZoom.current)
+    clearTimeout(esperaTroca.current)
   }, [])
 
   // Posição e tamanho do mapa: centralizado, ou à esquerda e ampliado.
@@ -138,29 +237,33 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
     centro[1] + (y - meio[1]) * escala,
   ]
 
-  let tx = centro[0] - meio[0] * escala
-  let ty = centro[1] - meio[1] * escala
-  let s = escala
-
-  // Ao abrir, aproxima a partir da região escolhida.
-  const foco = contornos.find(c => c.id === zoomId)
-  if (foco) {
-    const [fx, fy] = paraPalco(foco.ancora)
-    s = escala * 1.6
-    tx = fx - foco.ancora[0] * s
-    ty = fy - foco.ancora[1] * s
+  // O desenho da Zona Cinzenta é largo: não amplia, só abre espaço.
+  if (nivel === 'pontos' && contorno && !estreita) {
+    escala = ESCALA_BASE * 1.02
+    centro = [620, 518]
   }
 
-  function abrir(id) {
-    if (zoomId || !pais.regioes.find(r => r.id === id)?.estado) return
+  const tx = centro[0] - meio[0] * escala
+  const ty = centro[1] - meio[1] * escala
+
+  // Desintegra o mapa atual e só então troca.
+  function trocar(acao) {
+    if (saindo) return
 
     if (semMovimento()) {
-      onAbrir(id)
+      acao()
       return
     }
 
-    setZoomId(id)
-    esperaZoom.current = setTimeout(() => onAbrir(id), 550)
+    setFase('saindo')
+    esperaTroca.current = setTimeout(acao, SAIDA)
+  }
+
+  function abrir(id) {
+    const r = regioes.find(x => x.id === id)
+    if (!r || !liberada(r)) return
+
+    trocar(() => onAbrir(id))
   }
 
   // 1 clique mostra, outro clique esconde, duplo clique abre.
@@ -185,7 +288,6 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
     }
   }
 
-  const bloqueada = regiao && !regiao.estado
   const ancora = contorno && !estreita && paraPalco(contorno.ancora)
   const caixa = estreita
     ? '92 233 1521 590'
@@ -216,7 +318,13 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
   return (
     <div className="metro">
       <div className="metro-cena">
-        {estreita && <h2 className="metro-titulo">Mapa da Cidadela</h2>}
+        {onVoltar && (
+          <button className="btn metro-voltar" onClick={() => trocar(onVoltar)}>
+            ‹ {config.voltar}
+          </button>
+        )}
+
+        {estreita && <h2 className="metro-titulo">{config.titulo}</h2>}
 
         <svg viewBox={caixa} className="metro-palco">
           <defs>
@@ -246,6 +354,16 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
           <rect className="metro-moldura" width="1671" height="941" fill="url(#metro-cores)" mask="url(#metro-mascara)" />
           <path className="metro-cometa" pathLength="100" d={EXTERIOR} />
 
+          {[0, 22.3, 45.7].map((x, i) => (
+            <path
+              key={x}
+              d={LISTRA}
+              transform={`translate(${x} 0)`}
+              className="metro-listra"
+              style={{ animationDelay: `${i * 0.25}s` }}
+            />
+          ))}
+
           <g clipPath="url(#metro-recorte)">
             <ellipse cx="750" cy="270" rx="560" ry="50" fill="url(#metro-luz)" className="metro-scan">
               {!semMovimento() && (
@@ -254,17 +372,27 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
             </ellipse>
 
             <g
-              className={`metro-mapa${zoomId ? ' abrindo' : ''}`}
-              style={{ '--posicao': `translate(${tx}px, ${ty}px) scale(${s})` }}
+              className={`metro-mapa${fase ? ` ${fase}` : ''}`}
+              style={{ '--posicao': `translate(${tx}px, ${ty}px) scale(${escala})` }}
             >
               <image
-                href={recurso('mapa-etheria.svg')}
-                width="1920" height="1080"
+                href={recurso(config.arquivo)}
+                width={config.imagem[0]} height={config.imagem[1]}
                 className="metro-linhas"
               />
 
+              {fase && (config.desenho.tracos ?? contornos).map((c, i) => (
+                <path
+                  key={`${fase}-${c.id}`}
+                  d={c.d}
+                  pathLength="1"
+                  className={`metro-traco ${fase}`}
+                  style={{ animationDelay: `${saindo ? 0 : 0.1 + Math.min(i, 8) * 0.05}s` }}
+                />
+              ))}
+
               {contornos.map(c => {
-                const r = pais.regioes.find(x => x.id === c.id)
+                const r = regioes.find(x => x.id === c.id)
                 const [cx, cy] = c.ancora
 
                 return (
@@ -275,7 +403,7 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
                       role="button"
                       tabIndex={0}
                       aria-pressed={sel === c.id}
-                      aria-label={r.estado ? r.nome : `${r.nome} (bloqueado)`}
+                      aria-label={liberada(r) ? r.nome : `${r.nome} (bloqueado)`}
                       onClick={e => clique(e, c.id)}
                       onDoubleClick={() => cliqueDuplo(c.id)}
                       onKeyDown={e => teclado(e, c.id)}
@@ -283,8 +411,15 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
                       <title>{r.nome}</title>
                     </path>
 
-                    {!r.estado && (
-                      <Cadeado x={cx - 21} y={cy - 21} tamanho={42} />
+                    {!liberada(r) && (
+                      <Cadeado x={cx - 24} y={cy - 24} tamanho={48} />
+                    )}
+                    {nivel === 'pontos' && liberada(r) && (
+                      <circle
+                        cx={cx} cy={cy} r="17"
+                        className="metro-marcador"
+                        stroke={tiposPino[r.tipo].cor}
+                      />
                     )}
                   </g>
                 )
@@ -292,7 +427,7 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
             </g>
           </g>
 
-          {ancora && !zoomId && (
+          {ancora && !fase && (
             <g className="metro-ligacao" key={sel}>
               <path pathLength="1" d={rota} />
               <circle cx={ancora[0]} cy={ancora[1]} r="6" />
@@ -302,7 +437,7 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
           {!estreita && (
             <>
               <foreignObject x="200" y="189" width="700" height="44">
-                <h2 className="metro-titulo">Mapa da Cidadela</h2>
+                <h2 className="metro-titulo">{config.titulo}</h2>
               </foreignObject>
 
               {/* Seta do norte */}
@@ -316,22 +451,35 @@ export default function MapaMetropole({ sel, onSel, onAbrir }) {
 
         {!estreita && (
           <div className="metro-escala">
-            <EscalaMapa nivel={null} />
+            <EscalaMapa nivel={nivel} />
           </div>
         )}
 
-        {bloqueada && (
-          <p className="metro-alerta" role="status" key={sel}>
-            <Cadeado tamanho={22} />
-            <span>{AVISO}</span>
+        {config.total && (
+          <p className="metro-total">
+            <span>População total</span>
+            <strong>{config.total}</strong>
           </p>
         )}
 
-        {regiao && !zoomId && (
+        {nivel === 'pontos' && !regiao && !fase && (
+          <ul className="metro-legenda">
+            {[...new Set(regioes.map(r => r.tipo))].map(t => (
+              <li key={t}>
+                <i style={{ background: tiposPino[t].cor }} />
+                {tiposPino[t].nome}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {regiao && !fase && (
           <Ficha
-            key={regiao.id}
+            key={`ficha-${regiao.id}`}
             r={regiao}
-            onAbrir={abrir}
+            etiqueta={config.etiqueta}
+            liberada={liberada(regiao)}
+            onAbrir={nivel === 'pontos' ? null : abrir}
             style={estreita ? undefined : {
               left: pct(FICHA.x - PALCO.x, PALCO.w),
               top: pct(FICHA.y - PALCO.y, PALCO.h),

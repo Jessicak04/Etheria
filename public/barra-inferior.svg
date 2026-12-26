@@ -1,61 +1,20 @@
-import '../estilos/cidadela/barra.css'
-
-const CONTORNO = 'M51,855L27,879V905L41,919H761L780,901H1244L1264,919H1630L1648,901V869L1627,847H1407L1391,861H81L76,855Z'
-const LISTRA = 'M58.5,904.8L90.4,869.1H109.9L77.4,904.8Z'
-
-export default function BarraInferior({ texto }) {
-  return (
-    <div className="barra-hud">
-      <svg viewBox="18 838 1639 90">
-        <defs>
-          <linearGradient id="barra-borda-cor" gradientUnits="userSpaceOnUse" x1="0" y1="847" x2="0" y2="919">
-            <stop offset="0" stopColor="#637dff" />
-            <stop offset="1" stopColor="#00cfff" />
-          </linearGradient>
-          <linearGradient id="barra-fundo-cor" gradientUnits="userSpaceOnUse" x1="0" y1="847" x2="0" y2="919">
-            <stop offset="0" stopColor="#1d2a66" />
-            <stop offset="0.55" stopColor="#0c1438" />
-            <stop offset="1" stopColor="#081a30" />
-          </linearGradient>
-        </defs>
-
-        {/* Contorno deslocado e fraco, como no "Sistema Online" */}
-        <path d={CONTORNO} fill="none" stroke="#637dff" strokeOpacity="0.28" strokeWidth="2" transform="translate(6 5)" />
-        <path className="barra-caixa" d={CONTORNO} fill="url(#barra-fundo-cor)" stroke="url(#barra-borda-cor)" strokeWidth="3" />
-
-        {[-28.7, 0, 29.1, 57.1].map(x => (
-          <path key={x} className="barra-listra" d={LISTRA} transform={`translate(${x} 0)`} />
-        ))}
-
-        <text x="195" y="892" className="barra-titulo">{texto}</text>
-
-        {/* Gráfico */}
-        {[[1420, 17], [1438, 28], [1456, 40]].map(([x, altura], i) => (
-          <rect
-            key={x}
-            className="barra-coluna"
-            x={x} y={906 - altura} width="13" height={altura}
-            style={{ animationDelay: `${i * -0.6}s` }}
-          />
-        ))}
-
-        <path className="barra-divisor" d="M1515,866V906" />
-
-        {/* Globo: os meridianos mudam de largura, simulando o giro */}
-        <g className="barra-globo">
-          <circle cx="1587.5" cy="886.8" r="25.6" />
-          <path d="M1562,886.8H1613M1567,872H1608M1567,901.5H1608" />
-          {[0, 1, 2].map(i => (
-            <ellipse
-              key={i}
-              cx="1587.5" cy="886.8" rx="25.6" ry="25.6"
-              style={{ animationDelay: `${-i}s` }}
-            />
-          ))}
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1680 141" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="Prancheta2" transform="matrix(0.988363,0,0,0.791667,822.840225,-299.094829)">
+        <rect x="-832.528" y="377.804" width="1699.377" height="177.976" style="fill:none;"/>
+        <g id="BarraInferior" transform="matrix(1.011774,0,0,1.263158,-834.551654,-644.229877)">
+            <path id="Retangulo-4" affinity:id="Retangulo 4" d="M58.527,904.808L90.444,869.138L109.899,869.138L77.438,904.808L58.527,904.808Z" style="fill:rgb(0,207,255);"/>
+            <g id="Retangulo-3" affinity:id="Retangulo 3" transform="matrix(1,0,0,1,29.089748,0)">
+                <path d="M58.527,904.808L90.444,869.138L109.899,869.138L77.438,904.808L58.527,904.808Z" style="fill:rgb(0,207,255);"/>
+            </g>
+            <g id="Retangulo-2" affinity:id="Retangulo 2" transform="matrix(1,0,0,1,57.117826,0)">
+                <path d="M58.527,904.808L90.444,869.138L109.899,869.138L77.438,904.808L58.527,904.808Z" style="fill:rgb(0,207,255);"/>
+            </g>
+            <g id="Retangulo-1" affinity:id="Retangulo 1" transform="matrix(1,0,0,1,-28.66508,0)">
+                <path d="M62.986,899.924L90.444,869.138L109.899,869.138L77.438,904.808L68.034,904.808L62.986,899.924Z" style="fill:rgb(0,207,255);"/>
+            </g>
+            <path id="MenuInferior" d="M51.117,855.226L27.053,879.29L27.053,904.808L40.737,918.712L760.507,918.712L779.853,901.158L1244.361,901.158L1264.179,918.712L1629.733,918.712L1648.136,901.158L1648.136,869.138L1626.902,846.958L1407.491,846.958L1391.448,861.202L81.234,861.202L76.338,855.18L51.117,855.226Z" style="fill:none;stroke:rgb(0,207,255);stroke-width:3px;"/>
         </g>
-      </svg>
-
-      <p className="barra-texto">{texto}</p>
-    </div>
-  )
-}
+    </g>
+</svg>

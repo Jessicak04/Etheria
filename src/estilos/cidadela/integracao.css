@@ -53,3 +53,10 @@
   font-weight: 600;
   letter-spacing: 0.02em;
 }
+
+/* Ajuste fino do título "Sistema Online" */
+.cidadela .sistema-titulo {
+  position: relative;
+  left: 2px;
+  top: -1px;
+}
