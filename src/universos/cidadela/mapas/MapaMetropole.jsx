@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { pais } from '../../../dados/mapas'
 import { areaMapa, contornos } from '../../../dados/contornosEtheria'
-import Cadeado from '../../../components/Cadeado'
+import Cadeado from '../../../components/cadeado'
 import EscalaMapa from '../../../components/EscalaMapa'
 import '../../../estilos/cidadela/metropole.css'
 
