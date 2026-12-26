@@ -1,0 +1,19 @@
+.cidadela .escala {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+}
+
+.cidadela .escala path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.cidadela .escala text {
+  fill: #b5c9e8;
+  font-family: var(--titulo);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}

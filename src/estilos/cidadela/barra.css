@@ -1,0 +1,63 @@
+/* Barra inferior em estilo HUD */
+
+.cidadela .rodape:has(.barra-hud) {
+  padding: 8px 0 16px;
+  background: transparent;
+  border: none;
+  text-align: left;
+}
+
+.cidadela .barra-hud > svg {
+  display: block;
+  width: var(--largura-hud, 96%);
+  height: auto;
+  margin: 0 auto;
+}
+
+.cidadela .barra-caixa { filter: drop-shadow(0 0 4px rgba(99, 125, 255, 0.55)); }
+
+.cidadela .barra-listra,
+.cidadela .barra-coluna { fill: var(--accent); }
+
+.cidadela .barra-titulo {
+  fill: #dbe8f7;
+  font-family: var(--titulo);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cidadela .barra-divisor,
+.cidadela .barra-globo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+
+.cidadela .barra-coluna {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barra-sinal 1.8s ease-in-out infinite;
+}
+
+.cidadela .barra-globo ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: barra-giro 3s ease-in-out infinite;
+}
+
+@keyframes barra-sinal { 50% { transform: scaleY(0.4); } }
+@keyframes barra-giro { 50% { transform: scaleX(0.02); } }
+
+.cidadela .barra-texto { display: none; }
+
+@media (max-width: 900px) {
+  .cidadela .barra-hud > svg { display: none; }
+
+  .cidadela .barra-texto {
+    display: block;
+    margin: 0;
+    text-align: center;
+  }
+}

@@ -34,6 +34,9 @@ import MapaZonaCinzenta from './mapas/MapaZonaCinzenta'
 import { pontoDentroRegiao } from './utils/mapasUtils'
 import { criarConfiguradorMapa } from './utils/interacoesSvg'
 
+import MapaMetropole from './mapas/MapaMetropole'
+import BarraInferior from '../../components/BarraInferior'
+
 // ======================================================
 // PÁGINA PRINCIPAL DA CIDADELA
 // Controla a navegação entre os três níveis.
@@ -175,6 +178,19 @@ export default function Cidadela() {
   // ====================================================
   // RENDERIZAÇÃO DA PÁGINA
   // ====================================================
+
+  if (nivel === null) {
+    return (
+      <Shell
+        tema="cidadela"
+        nome={t.nome}
+        sub={t.sub}
+        rodape={<BarraInferior texto={t.rodape} />}
+      >
+        <MapaMetropole sel={sel} onSel={setSel} onAbrir={abrir} />
+      </Shell>
+    )
+  }
 
   return (
     <Shell

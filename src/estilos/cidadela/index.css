@@ -23,3 +23,5 @@
 
 /* Ajustes para diferentes tamanhos de tela. */
 @import './responsividade.css';
+
+@import './integracao.css';

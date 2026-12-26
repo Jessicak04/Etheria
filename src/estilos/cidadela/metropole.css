@@ -1,0 +1,279 @@
+/* =========================================================
+   PRIMEIRO NÍVEL — MAPA DA METRÓPOLE
+   Cores: ciano (--accent) e violeta (#637dff).
+========================================================= */
+
+.cidadela .metro { width: 100%; }
+
+.cidadela .metro-cena {
+  position: relative;
+  container-type: inline-size;
+}
+
+.cidadela .metro-palco {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cidadela .metro-fundo { fill: #060d1b; }
+
+.cidadela .metro-moldura { pointer-events: none; }
+
+.cidadela .metro-cometa {
+  fill: none;
+  stroke: #eaffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 44;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px var(--accent));
+  animation: metro-cometa 8s linear infinite;
+}
+
+.cidadela .metro-scan { pointer-events: none; }
+
+.cidadela .metro h2.metro-titulo {
+  margin: 0;
+  color: #eaf7ff;
+  font-family: 'Oxanium', var(--titulo);
+  font-size: 30px;
+  line-height: 40px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cidadela .metro h2.metro-titulo::after { content: none; }
+
+.cidadela .metro-norte {
+  fill: var(--accent);
+  font-family: var(--titulo);
+  font-size: 26px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ---------- Mapa ---------- */
+
+/* !important: a regra de movimento reduzido zera todos os transforms. */
+.cidadela .metro-mapa {
+  transform: var(--posicao) !important;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease-in;
+}
+
+.cidadela .metro-mapa.abrindo { opacity: 0; }
+
+.cidadela .metro-linhas { filter: drop-shadow(0 0 2px var(--accent)); }
+
+.cidadela .metro-regiao {
+  fill: var(--accent);
+  fill-opacity: 0.03;
+  stroke: #bdf3ff;
+  stroke-width: 3;
+  stroke-opacity: 0;
+  cursor: pointer;
+  outline: none;
+  transition: fill-opacity 0.25s, stroke-opacity 0.25s;
+}
+
+.cidadela .metro-regiao:hover,
+.cidadela .metro-regiao:focus-visible {
+  fill-opacity: 0.14;
+  stroke-opacity: 0.7;
+}
+
+.cidadela .metro-regiao.ativa {
+  fill-opacity: 0.26;
+  stroke-opacity: 1;
+}
+
+.cidadela .metro .cadeado { pointer-events: none; }
+
+.cidadela .metro-ligacao { pointer-events: none; }
+
+.cidadela .metro-ligacao path {
+  fill: none;
+  stroke: #8fa6ff;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: metro-tracar 0.5s 0.45s ease-out both;
+}
+
+.cidadela .metro-ligacao circle {
+  fill: #fff;
+  animation: metro-surgir 0.2s 0.45s both;
+}
+
+/* ---------- Escala e aviso ---------- */
+
+.cidadela .metro-escala {
+  position: absolute;
+  left: 6.2%;
+  bottom: 10%;
+  font-size: clamp(11px, 1cqw, 16px);
+}
+
+.cidadela .metro .metro-alerta {
+  position: absolute;
+  right: 5%;
+  bottom: 13%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 27%;
+  margin: 0;
+  padding: 8px 16px;
+  border-left: 3px solid #637dff;
+  background: linear-gradient(90deg, rgba(99, 125, 255, 0.22), rgba(0, 207, 255, 0.05));
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  color: #dbe8f7;
+  font-family: var(--titulo);
+  font-size: clamp(12px, 1.15cqw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  animation: metro-surgir 0.35s ease-out both;
+}
+
+.cidadela .metro-alerta .cadeado { flex-shrink: 0; }
+
+/* ---------- Ficha: altura conforme o conteúdo ---------- */
+
+.cidadela .metro-ficha {
+  position: absolute;
+  padding: 1.5px;
+  background: linear-gradient(150deg, var(--accent), #637dff);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  animation: metro-abrir 0.45s 0.35s ease-out both;
+}
+
+.cidadela .metro-ficha-corpo {
+  padding: 1em 1.15em 1.15em;
+  background: #081326;
+  clip-path: inherit;
+  color: #dbe8f7;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(12px, 1.12cqw, 17px);
+  line-height: 1.55;
+}
+
+.cidadela .metro-ficha p { margin: 0; }
+
+.cidadela .metro-ficha .metro-etiqueta {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid rgba(99, 125, 255, 0.55);
+  color: var(--accent);
+  font-family: var(--titulo);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cidadela .metro-ficha h3 {
+  margin: 0.55em 0 0.35em;
+  color: #fff;
+  font-family: 'Oxanium', var(--titulo);
+  font-size: 1.65em;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cidadela .metro-populacao {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.85em;
+  align-items: center;
+  margin-top: 1em;
+  padding-top: 0.85em;
+  border-top: 1px solid rgba(99, 125, 255, 0.55);
+  font-family: var(--titulo);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.cidadela .metro-populacao svg {
+  grid-row: span 2;
+  width: 2.5em;
+  height: 1.9em;
+  fill: var(--accent);
+}
+
+.cidadela .metro-populacao > span {
+  color: #9fb6d6;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.cidadela .metro-populacao strong {
+  color: #fff;
+  font-size: 1.35em;
+  letter-spacing: 0.04em;
+}
+
+.cidadela .metro-ficha .btn {
+  margin-top: 1em;
+  width: 100%;
+  cursor: pointer;
+}
+
+.cidadela .codigo { display: grid; }
+.cidadela .codigo > span { grid-area: 1 / 1; }
+.cidadela .codigo-reserva { opacity: 0; }
+
+/* ---------- Animações ---------- */
+
+@keyframes metro-cometa { to { stroke-dashoffset: -100; } }
+@keyframes metro-tracar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes metro-surgir { from { opacity: 0; } to { opacity: 1; } }
+@keyframes metro-abrir { from { opacity: 0; } 40% { opacity: 1; } to { opacity: 1; } }
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 900px) {
+  .cidadela .metro .metro-alerta {
+    position: static;
+    max-width: none;
+    margin-top: 12px;
+    font-size: 0.85rem;
+  }
+
+  .cidadela .metro-ficha {
+    position: static;
+    margin-top: 12px;
+  }
+
+  .cidadela .metro-ficha-corpo { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cidadela .metro-scan,
+  .cidadela .metro-cometa { display: none; }
+}
+
+.cidadela .metro-escala .escala { padding: 2px 8px; background: rgba(6, 13, 27, 0.85); }
+
+/* ---------- Ficha no mesmo estilo do "Sistema Online" ---------- */
+
+.cidadela .metro-ficha {
+  background: linear-gradient(180deg, #637dff, var(--accent));
+  filter: drop-shadow(0 0 6px rgba(99, 125, 255, 0.45));
+  animation: metro-ficha-entra 0.5s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.cidadela .metro-ficha-corpo {
+  background: linear-gradient(180deg, #1a2560 0%, #0b1334 45%, #081a30 100%);
+  box-shadow: inset 0 0 22px rgba(99, 125, 255, 0.22);
+}
+
+/* Chanfro do botão no canto inferior esquerdo */
+.cidadela .metro-ficha .btn {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+@keyframes metro-ficha-entra {
+  from { opacity: 0; transform: translateX(32px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
