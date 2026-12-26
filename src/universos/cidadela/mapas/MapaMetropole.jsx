@@ -3,7 +3,7 @@ import { pais, estados, tiposPino } from '../../../dados/mapas'
 import * as etheria from '../../../dados/contornosEtheria'
 import * as cidadela from '../../../dados/contornosCidadela'
 import * as zonaCinzenta from '../../../dados/contornosZonaCinzenta'
-import Cadeado from '../../../components/Cadeado'
+import Cadeado from '../../../components/cadeado'
 import EscalaMapa from '../../../components/EscalaMapa'
 import '../../../estilos/cidadela/metropole.css'
 
