@@ -33,6 +33,77 @@ const locais = zonaCinzenta.contornos.map(({ id }) => ({
   id,
 }))
 
+// Textos fictícios dos locais liberados.
+const DESCRICOES = {
+  'Apartamentos do Subúrbio': 'Blocos residenciais antigos e lotados, onde os vizinhos se conhecem pelo nome.',
+  'Escola Comunitária': 'Escola mantida pelos próprios moradores, ponto de apoio para as famílias do bairro.',
+  'Bar da Esquina': 'Balcão gasto e luz baixa. É onde as notícias do bairro chegam primeiro.',
+  'Estação de Ônibus Zonas Cinzentas': 'Principal ligação com o resto da Cidadela, movimentada do amanhecer à noite.',
+}
+
+// Símbolo de cada categoria (desenhados numa grade 24 x 24).
+const SIMBOLOS = {
+  moradia: 'M3 11L12 4l9 7M5 10v10h14V10M10 20v-6h4v6',
+  educacao: 'M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v7',
+  lazer: 'M4 4h16l-8 9zM12 13v7M8 20h8',
+  transporte: 'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8.5 14h.1M15.5 14h.1',
+  industria: 'M3 21V10l6 4v-4l6 4V4h5v17zM7 18h2M13 18h2',
+}
+
+function Simbolo({ tipo }) {
+  return (
+    <svg className="metro-simbolo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={SIMBOLOS[tipo]} />
+    </svg>
+  )
+}
+
+// Caminho até cada nível.
+const TRILHA = [
+  { nivel: null, nome: 'Etheria' },
+  { nivel: 'cidadela', nome: 'Cidadela' },
+  { nivel: 'pontos', nome: 'Zonas Cinzentas' },
+]
+
+function Trilha({ nivel, onIr }) {
+  const atual = TRILHA.findIndex(t => t.nivel === nivel)
+
+  return (
+    <h2 className="metro-titulo">
+      {TRILHA.slice(0, atual).map(t => (
+        <span key={t.nome} className="metro-passo">
+          <button onClick={() => onIr(t.nivel)}>{t.nome}</button>
+          <i aria-hidden="true">›</i>
+        </span>
+      ))}
+      <span className="metro-atual">
+        <Decodificar texto={atual === 0 ? 'Mapa de Etheria' : TRILHA[atual].nome} />
+      </span>
+    </h2>
+  )
+}
+
+// Nomes nas laterais do mapa: [esquerda, direita].
+// Cada par fica na mesma linha, então as alturas sempre batem.
+const LINHAS = [
+  ['Fábricas Abandonadas', 'Apartamentos do Subúrbio'],
+  ['Clube Eclipse', 'Escola Comunitária'],
+  ['Bar da Esquina', 'Estação de Ônibus Zonas Cinzentas'],
+]
+const PRIMEIRA_LINHA = 444 // altura (unidades do visor)
+const ESPACO_LINHAS = 68 // distância entre os nomes
+
+// Nomes curtos para caber nas laterais.
+const CURTOS = {
+  'Fábricas Abandonadas': 'Fábricas',
+  'Apartamentos do Subúrbio': 'Apartamentos',
+  'Escola Comunitária': 'Escola',
+  'Estação de Ônibus Zonas Cinzentas': 'Estação',
+}
+
+// Quanto o mapa se aproxima do local escolhido.
+const ZOOM_LOCAL = 1.6
+
 // O que muda entre um nível e outro. O visor é o mesmo.
 const MAPAS = {
   pais: {
@@ -50,19 +121,16 @@ const MAPAS = {
     imagem: [1920, 1080],
     desenho: cidadela,
     etiqueta: 'Região selecionada',
-    voltar: 'Voltar a Etheria',
     regioes: estados.cidadela.regioes,
     // Só a Zona Cinzenta tem mapa pronto por enquanto.
     liberada: r => r.id === 'zonas-cinzentas',
-    total: estados.cidadela.resumo?.find(([chave]) => chave === 'População total')?.[1],
   },
   pontos: {
-    titulo: 'Zona Cinzenta',
+    titulo: 'Zonas Cinzentas',
     arquivo: 'mapa-zonacinzenta.svg',
     imagem: [1672, 941],
     desenho: zonaCinzenta,
     etiqueta: 'Local selecionado',
-    voltar: 'Voltar à Cidadela',
     regioes: locais,
     liberada: r => !r.bloqueado,
   },
@@ -71,6 +139,7 @@ const MAPAS = {
 // Duração da transição entre mapas (ms).
 const SAIDA = 750
 const ENTRADA = 1400
+const ENTRADA_PREDIOS = 2100
 
 const recurso = nome => `${import.meta.env.BASE_URL}${nome}`
 const pct = (valor, total) => `${(valor / total) * 100}%`
@@ -132,29 +201,32 @@ function Decodificar({ texto, atraso = 0 }) {
   )
 }
 
-function Ficha({ r, etiqueta, liberada, onAbrir, style }) {
+function Ficha({ r, etiqueta, liberada, onAbrir, onFechar, style }) {
   const tipo = tiposPino[r.tipo]
   // Local bloqueado não mostra detalhes.
   const oculto = tipo && !liberada
   const texto = oculto
     ? 'Será liberado conforme a campanha avança.'
-    : r.info ?? r.texto
+    : DESCRICOES[r.id] ?? r.info
 
   return (
     <aside className="metro-ficha" style={style} aria-live="polite">
       <div className="metro-ficha-corpo">
+        <button className="metro-fechar" onClick={onFechar} aria-label="Fechar">
+          ×
+        </button>
         <p className="metro-etiqueta">{etiqueta}</p>
         {tipo && (
-          <p className="metro-tipo" style={{ color: tipo.cor }}>{tipo.nome}</p>
+          <p className="metro-tipo" style={{ color: tipo.cor }}>
+            <Simbolo tipo={r.tipo} />
+            {tipo.nome}
+          </p>
         )}
         <h3><Decodificar texto={r.nome} /></h3>
         <p><Decodificar texto={texto} atraso={250} /></p>
 
         {tipo && !oculto && (
-          <>
-            <div className="metro-foto" role="img" aria-label={`Foto de ${r.nome}`}>Foto</div>
-            <p><strong>Curiosidade:</strong> {r.curiosidade}</p>
-          </>
+          <div className="metro-foto" role="img" aria-label={`Foto de ${r.nome}`}>Foto</div>
         )}
 
         {r.populacao && (
@@ -189,7 +261,7 @@ function Ficha({ r, etiqueta, liberada, onAbrir, style }) {
   )
 }
 
-export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) {
+export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
   const config = MAPAS[nivel ?? 'pais']
   const { regioes, liberada } = config
   const { areaMapa, contornos } = config.desenho
@@ -206,12 +278,13 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
   const [fase, setFase] = useState(() => (semMovimento() ? null : 'montando'))
   const saindo = fase === 'saindo'
   const montando = fase === 'montando'
+  const [destaque, setDestaque] = useState(null)
   const esperaClique = useRef(null)
   const esperaTroca = useRef(null)
 
   useEffect(() => {
     if (!montando) return
-    const fim = setTimeout(() => setFase(null), ENTRADA)
+    const fim = setTimeout(() => setFase(null), nivel === 'pontos' ? ENTRADA_PREDIOS : ENTRADA)
     return () => clearTimeout(fim)
   }, [montando])
 
@@ -237,12 +310,19 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
     centro[1] + (y - meio[1]) * escala,
   ]
 
-  // O desenho da Zona Cinzenta é largo: não amplia, só abre espaço.
-  if (nivel === 'pontos' && contorno && !estreita) {
-    escala = ESCALA_BASE * 1.02
-    centro = [620, 518]
+  // Zona Cinzenta: aproxima do local, para mostrar os detalhes.
+  if (nivel === 'pontos' && contorno) {
+    const [ax, ay] = contorno.ancora
+    const [alvoX, alvoY] = estreita ? [852, 528] : [650, 528]
+
+    escala = ESCALA_BASE * ZOOM_LOCAL
+    centro = [
+      alvoX - (ax - meio[0]) * escala,
+      alvoY - (ay - meio[1]) * escala,
+    ]
   }
 
+  const ampliado = nivel === 'pontos' && Boolean(contorno)
   const tx = centro[0] - meio[0] * escala
   const ty = centro[1] - meio[1] * escala
 
@@ -318,13 +398,10 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
   return (
     <div className="metro">
       <div className="metro-cena">
-        {onVoltar && (
-          <button className="btn metro-voltar" onClick={() => trocar(onVoltar)}>
-            ‹ {config.voltar}
-          </button>
-        )}
+        <div className="metro-cabecalho">
+          <Trilha nivel={nivel} onIr={destino => trocar(() => onIr(destino))} />
+        </div>
 
-        {estreita && <h2 className="metro-titulo">{config.titulo}</h2>}
 
         <svg viewBox={caixa} className="metro-palco">
           <defs>
@@ -372,7 +449,7 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
             </ellipse>
 
             <g
-              className={`metro-mapa${fase ? ` ${fase}` : ''}`}
+              className={`metro-mapa${fase ? ` ${fase}` : ''}${nivel === 'pontos' ? ' predios' : ''}`}
               style={{ '--posicao': `translate(${tx}px, ${ty}px) scale(${escala})` }}
             >
               <image
@@ -399,7 +476,7 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
                   <g key={c.id}>
                     <path
                       d={c.d}
-                      className={`metro-regiao${sel === c.id ? ' ativa' : ''}`}
+                      className={`metro-regiao${sel === c.id ? ' ativa' : ''}${destaque === c.id ? ' destaque' : ''}`}
                       role="button"
                       tabIndex={0}
                       aria-pressed={sel === c.id}
@@ -412,20 +489,57 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
                     </path>
 
                     {!liberada(r) && (
-                      <Cadeado x={cx - 24} y={cy - 24} tamanho={48} />
-                    )}
-                    {nivel === 'pontos' && liberada(r) && (
-                      <circle
-                        cx={cx} cy={cy} r="17"
-                        className="metro-marcador"
-                        stroke={tiposPino[r.tipo].cor}
+                      <Cadeado
+                        x={cx - (ampliado ? 15 : 27)}
+                        y={cy - (ampliado ? 15 : 27)}
+                        tamanho={ampliado ? 30 : 54}
                       />
                     )}
                   </g>
                 )
               })}
+
+              {nivel === 'pontos' && montando && (
+                <rect x="0" y="0" width="1672" height="5" className="metro-feixe" />
+              )}
+
             </g>
           </g>
+
+          {nivel === 'pontos' && !estreita && !regiao && !fase && (
+            <g className="metro-chamadas" aria-hidden="true">
+              {LINHAS.map((par, i) => (
+                <foreignObject
+                  key={i}
+                  x="125" y={PRIMEIRA_LINHA + i * ESPACO_LINHAS - 24}
+                  width="1471" height="48"
+                  className="metro-linha-nomes"
+                >
+                  <div>
+                    {par.map((id, lado) => {
+                      const r = regioes.find(x => x.id === id)
+
+                      return (
+                        <p
+                          key={id}
+                          className={`metro-chamada${lado ? ' direita' : ''}`}
+                          onClick={() => {
+                            setDestaque(null)
+                            onSel(id)
+                          }}
+                          onPointerEnter={() => setDestaque(id)}
+                          onPointerLeave={() => setDestaque(null)}
+                        >
+                          <Simbolo tipo={r.tipo} />
+                          {CURTOS[id] ?? r.nome}
+                        </p>
+                      )
+                    })}
+                  </div>
+                </foreignObject>
+              ))}
+            </g>
+          )}
 
           {ancora && !fase && (
             <g className="metro-ligacao" key={sel}>
@@ -436,15 +550,15 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
 
           {!estreita && (
             <>
-              <foreignObject x="200" y="189" width="700" height="44">
-                <h2 className="metro-titulo">{config.titulo}</h2>
-              </foreignObject>
 
-              {/* Seta do norte */}
+              {/* Seta do norte (some no zoom, para não cobrir o desenho) */}
+              <g className={ampliado ? 'metro-rosa oculta' : 'metro-rosa'}>
+
               <svg x="134" y="262" width="34" height="48" viewBox="673 237 326 467">
                 <image href={recurso('icone-seta.svg')} width="1671" height="941" />
               </svg>
               <text x="151" y="338" className="metro-norte">N</text>
+              </g>
             </>
           )}
         </svg>
@@ -455,19 +569,18 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
           </div>
         )}
 
-        {config.total && (
-          <p className="metro-total">
-            <span>População total</span>
-            <strong>{config.total}</strong>
-          </p>
-        )}
-
-        {nivel === 'pontos' && !regiao && !fase && (
-          <ul className="metro-legenda">
-            {[...new Set(regioes.map(r => r.tipo))].map(t => (
-              <li key={t}>
-                <i style={{ background: tiposPino[t].cor }} />
-                {tiposPino[t].nome}
+        {nivel === 'pontos' && estreita && (
+          <ul className="metro-lista">
+            {regioes.map(r => (
+              <li key={r.id}>
+                <button
+                  className={sel === r.id ? 'ativa' : ''}
+                  aria-pressed={sel === r.id}
+                  onClick={() => onSel(sel === r.id ? null : r.id)}
+                >
+                  <Simbolo tipo={r.tipo} />
+                  {CURTOS[r.id] ?? r.nome}
+                </button>
               </li>
             ))}
           </ul>
@@ -478,6 +591,7 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onVoltar }) 
             key={`ficha-${regiao.id}`}
             r={regiao}
             etiqueta={config.etiqueta}
+            onFechar={() => onSel(null)}
             liberada={liberada(regiao)}
             onAbrir={nivel === 'pontos' ? null : abrir}
             style={estreita ? undefined : {

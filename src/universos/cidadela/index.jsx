@@ -30,7 +30,6 @@ export default function Cidadela() {
   // O visor já impede abrir áreas bloqueadas.
   const abrir = () => ir(nivel === null ? 'cidadela' : 'pontos')
 
-  const voltar = () => ir(nivel === 'pontos' ? 'cidadela' : null)
 
   return (
     <Shell
@@ -45,7 +44,7 @@ export default function Cidadela() {
         sel={sel}
         onSel={setSel}
         onAbrir={abrir}
-        onVoltar={nivel === null ? undefined : voltar}
+        onIr={ir}
       />
     </Shell>
   )

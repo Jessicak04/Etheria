@@ -410,7 +410,7 @@
 .cidadela .metro-foto {
   display: grid;
   place-items: center;
-  height: 5em;
+  height: 9.5em;
   margin: 0.8em 0;
   border: 1px solid rgba(99, 125, 255, 0.55);
   color: #9fb6d6;
@@ -459,4 +459,200 @@
     padding: 0;
   }
   .cidadela .metro-legenda li { flex-direction: row; }
+}
+
+/* ---------- Título em trilha ---------- */
+
+.cidadela .metro-cabecalho { position: absolute; left: 9.9%; top: 5.2%; }
+
+.cidadela .metro .metro-cabecalho h2.metro-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  font-size: clamp(14px, 1.8cqw, 28px);
+  white-space: nowrap;
+}
+
+.cidadela .metro-passo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  animation: metro-surgir 0.4s both;
+}
+
+.cidadela .metro-passo button {
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: #7f9bc4;
+  font: inherit;
+  font-size: 0.75em;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cidadela .metro-passo button:hover,
+.cidadela .metro-passo button:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cidadela .metro-passo i { color: var(--accent); font-style: normal; }
+
+/* ---------- Símbolos dos locais ---------- */
+
+.cidadela .metro-simbolo {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cidadela .metro-ficha .metro-tipo { display: flex; align-items: center; gap: 0.45em; }
+
+/* ---------- Construção do mapa isométrico ---------- */
+
+/* Os prédios "sobem" do chão, acompanhados por um feixe de luz */
+.cidadela .metro-mapa.predios.montando .metro-linhas { animation: metro-erguer 1.4s 0.4s linear both; }
+
+.cidadela .metro-feixe {
+  fill: #bdf3ff;
+  pointer-events: none;
+  animation: metro-feixe 1.4s 0.4s linear both;
+}
+
+@keyframes metro-erguer {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes metro-feixe {
+  0% { opacity: 0; transform: translateY(825px); }
+  8%, 92% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(25px); }
+}
+
+@media (max-width: 900px) {
+  .cidadela .metro-cabecalho { position: static; margin-bottom: 8px; }
+  .cidadela .metro .metro-cabecalho h2.metro-titulo { flex-wrap: wrap; font-size: 1.1rem; }
+}
+
+/* ---------- Chamadas em volta do mapa ---------- */
+
+.cidadela .metro-chamadas { animation: metro-surgir 0.4s both; }
+
+.cidadela .metro p.metro-chamada {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 0;
+  padding: 6px 12px;
+  border-left: 3px solid #637dff;
+  color: #dbe8f7;
+  font-family: var(--titulo);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.cidadela .metro p.metro-chamada.direita {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  border-left: none;
+  border-right: 3px solid #637dff;
+}
+
+.cidadela .metro p.metro-chamada:hover {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgba(0, 207, 255, 0.18);
+}
+
+/* O local "acende" quando o nome recebe o mouse */
+.cidadela .metro-regiao.destaque {
+  fill-opacity: 0.38;
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 10px var(--accent));
+}
+
+/* ---------- Fechar a ficha ---------- */
+
+.cidadela .metro-ficha-corpo { position: relative; }
+
+.cidadela .metro-ficha .metro-fechar {
+  position: absolute;
+  top: 0.55em;
+  right: 0.9em;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: #9fb6d6;
+  font-size: 1.5em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cidadela .metro-ficha .metro-fechar:hover { color: var(--accent); }
+
+/* ---------- Lista para telas pequenas ---------- */
+
+.cidadela .metro-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cidadela .metro-lista button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: none;
+  border-left: 3px solid #637dff;
+  background: rgba(99, 125, 255, 0.12);
+  color: #dbe8f7;
+  font-family: var(--titulo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cidadela .metro-lista button.ativa {
+  border-left-color: var(--accent);
+  background: rgba(0, 207, 255, 0.22);
+}
+
+.cidadela .metro-rosa { transition: opacity 0.3s; }
+.cidadela .metro-rosa.oculta { opacity: 0; }
+
+/* Cada linha tem um nome de cada lado, sem bloquear o mapa no meio */
+.cidadela .metro-linha-nomes { pointer-events: none; }
+
+.cidadela .metro-linha-nomes div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.cidadela .metro .metro-linha-nomes p.metro-chamada {
+  margin: 0;
+  pointer-events: auto;
 }
