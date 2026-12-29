@@ -6,7 +6,7 @@
 // - "estado": chave de "estados" que abre com duplo clique (ou botão).
 // - "bloqueado": true mostra cadeado. Mude para false quando a campanha liberar o local.
 
-import { lorem } from './textos'
+import { lorem } from '../textos'
 
 // Tipos de ponto: nome e cor na legenda e nos pinos
 export const tiposPino = {
