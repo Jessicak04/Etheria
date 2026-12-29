@@ -1,4 +1,3 @@
-
 // Verifica se um ponto está dentro do polígono de uma região.
 // Utiliza as coordenadas definidas em dados/mapas.js.
 

@@ -1,4 +1,3 @@
-
 // DADOS DOS MAPAS.
 // Três níveis: Etheria > Cidadela > Zona Cinzenta.
 //

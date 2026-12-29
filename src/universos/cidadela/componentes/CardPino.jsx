@@ -1,4 +1,4 @@
-import { tiposPino } from '../../../dados/mapas'
+import { tiposPino } from '../../../dados/cidadela/mapas'
 
 // Card de um ponto de interesse.
 export default function CardPino({ p }) {

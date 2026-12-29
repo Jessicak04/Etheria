@@ -1,4 +1,4 @@
-// Cadeado padrão do projeto. Use dentro de um SVG (com x e y) ou no HTML.
+// Icone de cadeado usado no mapa
 export default function Cadeado({ tamanho = 20, ...props }) {
   return (
     <svg

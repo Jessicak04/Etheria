@@ -1,4 +1,4 @@
-import { tiposPino } from '../../../dados/mapas'
+import { tiposPino } from '../../../.../cidadela/mapas'
 
 // Legenda dos pontos de interesse.
 export default function Legenda() {

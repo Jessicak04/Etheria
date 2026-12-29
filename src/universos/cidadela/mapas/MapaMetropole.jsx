@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { pais, estados, tiposPino } from '../../../dados/mapas'
-import * as etheria from '../../../dados/contornosEtheria'
-import * as cidadela from '../../../dados/contornosCidadela'
-import * as zonaCinzenta from '../../../dados/contornosZonaCinzenta'
-import Cadeado from '../../../components/cadeado'
-import EscalaMapa from '../../../components/EscalaMapa'
+import { pais, estados, tiposPino } from '../../../dados/cidadela/mapas'
+import * as etheria from '../../../dados/cidadela/contornosEtheria'
+import * as cidadela from '../../../dados/cidadela/contornosCidadela'
+import * as zonaCinzenta from '../../dados/cidadela/contornosZonaCinzenta'
+import Cadeado from '../../../components/cidadela/cadeado'
+import EscalaMapa from '../../../components/cidadela/EscalaMapa'
 import '../../../estilos/cidadela/metropole.css'
 
 // Medidas em unidades de visor-mapa.svg.

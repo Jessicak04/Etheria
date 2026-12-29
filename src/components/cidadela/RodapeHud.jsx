@@ -1,3 +1,4 @@
+//Configurações do Rodapé do projeto
 import '../estilos/cidadela/rodape-hud.css'
 
 const CONTORNO = 'M51,855L27,879V905L41,919H761L780,901H1244L1264,919H1630L1648,901V869L1627,847H1407L1391,861H81L76,855Z'

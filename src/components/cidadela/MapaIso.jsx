@@ -1,4 +1,4 @@
-
+// Configurações dos mapas
 const COS = 0.866, SIN = 0.5, TINTA = '#070b14'
 
 // Projeção isométrica

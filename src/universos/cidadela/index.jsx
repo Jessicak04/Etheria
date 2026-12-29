@@ -7,9 +7,8 @@
 
 import { useState } from 'react'
 import Shell from '../../components/Shell'
-import BarraInferior from '../../components/RodapeHud'
+import BarraInferior from '../../components/cidadela/RodapeHud'
 import { T } from '../../dados/textos'
-
 import MapaMetropole from './mapas/MapaMetropole'
 
 export default function Cidadela() {

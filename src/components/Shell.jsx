@@ -28,9 +28,7 @@ export default function Shell({
   return (
     <div className={`site ${tema}`}>
 
-      {/* =================================================
-          CABEÇALHO
-      ================================================= */}
+      {/* ========== CABEÇALHO =========== */}
 
       <header className="topo">
 
@@ -111,9 +109,7 @@ export default function Shell({
       </header>
 
 
-      {/* =================================================
-          MENU DOS DEMAIS UNIVERSOS
-      ================================================= */}
+      {/* ========= MENU DOS DEMAIS UNIVERSOS ========= */}
 
       {tema !== 'cidadela' && (
         <nav className="global" aria-label="Universos">
@@ -131,9 +127,7 @@ export default function Shell({
       )}
 
 
-      {/* =================================================
-          SUBMENU
-      ================================================= */}
+      {/* ============ SUBMENU ============ */}
 
       {menu && (
         <nav className="sub" aria-label="Seções">
@@ -152,18 +146,14 @@ export default function Shell({
       )}
 
 
-      {/* =================================================
-          CONTEÚDO PRINCIPAL
-      ================================================= */}
+      {/* ========= CONTEÚDO PRINCIPAL ========= */}
 
       <main className="conteudo-principal">
         {children}
       </main>
 
 
-      {/* =================================================
-          RODAPÉ
-      ================================================= */}
+      {/* ============ RODAPÉ ============ */}
 
       <footer className="rodape">
         {rodape}

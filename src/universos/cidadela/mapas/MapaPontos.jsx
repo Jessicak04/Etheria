@@ -1,4 +1,4 @@
-import { tiposPino } from '../../../dados/mapas'
+import { tiposPino } from '../../../dados/cidadela/mapas'
 
 // Mapa simplificado dos pontos de interesse.
 // Utilizado nas regiões que ainda não possuem SVG próprio.
