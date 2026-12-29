@@ -4,7 +4,7 @@ export const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, s
 // Menu entre universos (aparece em todas as páginas)
 export const universos = [
   { to: '/cidadela', nome: 'Cidadela' },
-  { to: '/jornal-oficial', nome: 'Gazeta' },
+  { to: '/gazeta', nome: 'Gazeta' },
   { to: '/resistencia', nome: 'Resistência' },
   { to: '/fai', nome: 'F.A.I' },
 ]

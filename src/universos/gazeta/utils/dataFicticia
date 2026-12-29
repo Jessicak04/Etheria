@@ -1,0 +1,7 @@
+// O universo está 51 anos à frente.
+export function noFuturo(iso, opcoes = { dateStyle: 'short' }) {
+  const data = iso ? new Date(`${iso}T12:00`) : new Date()
+  data.setFullYear(data.getFullYear() + 51)
+  const texto = new Intl.DateTimeFormat('pt-BR', opcoes).format(data)
+  return texto.charAt(0).toUpperCase() + texto.slice(1)
+}

@@ -1,0 +1,5 @@
+/* Estilos da Gazeta. Todas as classes começam com "gz". */
+@import './base.css';
+@import './materias.css';
+@import './clima.css';
+@import './responsivo.css';

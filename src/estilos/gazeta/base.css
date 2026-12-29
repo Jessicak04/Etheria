@@ -1,0 +1,84 @@
+/* Cores, cabeçalho, menus e rodapé */
+.gz {
+  --papel: #f3efe7;
+  --tinta: #161412;
+  --vermelho: #8b1e1e;
+  --fio: #bdb5a6;
+  --cinza: #6d665c;
+  --manchete: 'Noto Serif Display', serif;
+  --accent-txt: #8b1e1e;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 17px/1.5 'Newsreader', serif;
+}
+
+.gz a { text-decoration: none; }
+.gz h1, .gz h2, .gz h3 { margin: 0; }
+.gz h2, .gz h3 { font-family: var(--manchete); font-stretch: 70%; font-weight: 800; line-height: 1.1; }
+
+.gz nav { font-family: 'Newsreader', serif; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.gz .gz-universos {
+  justify-content: flex-start;
+  gap: 30px;
+  padding: 0 max(20px, (100% - 1180px) / 2);
+  background: var(--tinta);
+  color: #d9d3c8;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.gz .gz-universos a { padding: 9px 0 7px; border-bottom: 2px solid transparent; }
+.gz .gz-universos a.active { color: #fff; border-color: #c23b34; }
+
+.gz-topo, .gz .gz-secoes, .gz-main {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.gz-topo { padding: 22px 0 16px; text-align: center; }
+
+.gz-cidade {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 900 28px 'Playfair Display', serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.gz-cidade::before, .gz-cidade::after { content: ''; flex: 1; border-top: 1px solid; }
+
+.gz .gz-topo h1 {
+  font: 900 clamp(34px, 6.4vw, 78px)/1.15 'Playfair Display', serif;
+  text-transform: uppercase;
+}
+
+.gz-topo p { margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; }
+
+.gz .gz-secoes {
+  column-gap: 60px;
+  border-top: 3px double;
+  border-bottom: 1px solid;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gz .gz-secoes a { padding: 11px 0; }
+.gz .gz-secoes a.active, .gz .gz-secoes a:hover { color: var(--vermelho); }
+
+.gz .gz-main { flex: 1; max-width: none; padding: 24px 0 36px; }
+
+.gz-rodape {
+  padding: 22px;
+  background: var(--tinta);
+  color: #d9d3c8;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}

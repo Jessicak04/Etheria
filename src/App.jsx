@@ -1,7 +1,7 @@
 // Rotas do site: cada universo vive em /<nome>/* e cuida das próprias subpáginas.
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Cidadela from './universos/cidadela'
-import JornalOficial from './universos/jornal-oficial'
+import Gazeta from './universos/gazeta'
 import Resistencia from './universos/resistencia'
 import FAI from './universos/FAI'
 
@@ -11,7 +11,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/cidadela" replace />} />
         <Route path="/cidadela/*" element={<Cidadela />} />
-        <Route path="/jornal-oficial/*" element={<JornalOficial />} />
+        <Route path="/gazeta/*" element={<Gazeta />} />
         <Route path="/resistencia/*" element={<Resistencia />} />
         <Route path="/fai/*" element={<FAI />} />
         <Route path="*" element={<Navigate to="/cidadela" replace />} />
@@ -19,4 +19,3 @@ export default function App() {
     </BrowserRouter>
   )
 }
-

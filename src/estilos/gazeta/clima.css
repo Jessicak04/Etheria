@@ -1,0 +1,53 @@
+/* Página de clima */
+.gz-locais { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.gz-locais button {
+  padding: 6px 16px;
+  border: 1px solid #8a8276;
+  background: none;
+  color: inherit;
+  font: 16px 'Newsreader', serif;
+  cursor: pointer;
+}
+
+.gz-locais button[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+
+.gz-hoje { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 30px 0; border-bottom: 1px solid; }
+.gz-agora { display: flex; align-items: center; gap: 28px; }
+.gz-agora > svg { color: var(--vermelho); }
+.gz-graus { font-size: 100px; font-weight: 600; line-height: 1; }
+.gz .gz-agora h3 { font-size: 30px; }
+
+.gz-dados { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gz-dados > div { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--fio); }
+.gz-dados span { color: var(--cinza); font-size: 15px; }
+.gz-dados b { display: block; color: var(--tinta); font-size: 26px; white-space: nowrap; }
+
+.gz .gz-sub { font-size: 30px; margin: 24px 0 14px; }
+
+.gz-dias { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gz-dias > div { padding: 16px; border: 1px solid; text-align: center; }
+.gz-dias svg { display: block; margin: 8px auto; }
+.gz-dias p { margin: 0; }
+.gz-dias strong { font-size: 30px; }
+.gz-dias em { color: #8a8276; font-size: 22px; font-style: normal; }
+
+.gz-outros { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 30px; }
+
+.gz-outros button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--fio);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gz-outros span { flex: 1; color: var(--cinza); font-size: 15px; }
+.gz-outros b { display: block; color: var(--tinta); font: 800 22px var(--manchete); font-stretch: 70%; }
+.gz-outros strong { font-size: 30px; }
