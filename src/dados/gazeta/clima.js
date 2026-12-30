@@ -1,40 +1,79 @@
-// Valores fictícios. icone: 'sol' | 'nublado' | 'chuva' | 'neve'
-const dia = (icone, texto, min, max) => ({ icone, texto, min, max })
+// CLIMA AUTOMÁTICO. Nada aqui aparece diretamente no site.
+// A previsão é calculada pela data: muda a cada dia, varia aos poucos
+// e é igual para todos os visitantes.
 
-export const locais = [
-  {
-    id: 'cidadela', nome: 'Cidadela', icone: 'chuva', texto: 'Chuvas isoladas', temp: 21,
-    min: 16, max: 24, chuva: 60, vento: 12, umidade: 78,
-    proximos: [dia('chuva', 'Chuvas isoladas', 17, 23), dia('nublado', 'Nublado', 16, 22), dia('chuva', 'Chuvas isoladas', 16, 24), dia('sol', 'Ensolarado', 18, 26)],
-  },
-  {
-    id: 'porto', nome: 'Porto Sombrio', icone: 'nublado', texto: 'Neblina', temp: 19,
-    min: 15, max: 21, chuva: 30, vento: 8, umidade: 91,
-    proximos: [dia('nublado', 'Neblina', 16, 20), dia('nublado', 'Nublado', 15, 19), dia('nublado', 'Neblina', 15, 21), dia('sol', 'Ensolarado', 17, 23)],
-  },
-  {
-    id: 'zona-fria', nome: 'Zona Fria', icone: 'neve', texto: 'Neve', temp: -4,
-    min: -9, max: -1, chuva: 70, vento: 26, umidade: 66,
-    proximos: [dia('neve', 'Neve', -8, -2), dia('nublado', 'Nublado', -9, -3), dia('neve', 'Neve', -9, -1), dia('neve', 'Neve', -7, 1)],
-  },
-  {
-    id: 'ether', nome: 'Ether', icone: 'sol', texto: 'Ensolarado', temp: 27,
-    min: 20, max: 29, chuva: 5, vento: 10, umidade: 48,
-    proximos: [dia('sol', 'Ensolarado', 21, 28), dia('nublado', 'Nublado', 20, 27), dia('sol', 'Ensolarado', 20, 29), dia('sol', 'Ensolarado', 22, 31)],
-  },
-  {
-    id: 'arkan', nome: 'Arkan', icone: 'nublado', texto: 'Nublado', temp: 17,
-    min: 13, max: 20, chuva: 25, vento: 18, umidade: 60,
-    proximos: [dia('nublado', 'Nublado', 14, 19), dia('nublado', 'Nublado', 13, 18), dia('nublado', 'Nublado', 13, 20), dia('sol', 'Ensolarado', 15, 22)],
-  },
-  {
-    id: 'brook', nome: 'Brook West', icone: 'chuva', texto: 'Chuva fraca', temp: 20,
-    min: 16, max: 22, chuva: 55, vento: 9, umidade: 74,
-    proximos: [dia('chuva', 'Chuva fraca', 17, 21), dia('nublado', 'Nublado', 16, 20), dia('chuva', 'Chuva fraca', 16, 22), dia('sol', 'Ensolarado', 18, 24)],
-  },
-  {
-    id: 'central', nome: 'Central de Etheria', icone: 'sol', texto: 'Ensolarado', temp: 23,
-    min: 18, max: 25, chuva: 10, vento: 11, umidade: 52,
-    proximos: [dia('sol', 'Ensolarado', 19, 24), dia('nublado', 'Nublado', 18, 23), dia('sol', 'Ensolarado', 18, 25), dia('sol', 'Ensolarado', 20, 27)],
-  },
+// Janeiro a dezembro: [temperatura média, chance de chuva, umidade]
+const MESES = [
+  [25, 60, 78], [25, 58, 78], // verão (chuvoso)
+  [23, 45, 74], [20, 32, 70], [17, 25, 68], // outono
+  [13, 16, 58], [12, 12, 52], [14, 10, 48], // inverno (seco)
+  [17, 22, 58], [19, 35, 66], [22, 45, 72], // primavera
+  [24, 55, 76], // verão
 ]
+
+// temp, chuva e umidade somam ou subtraem da média do mês.
+export const locais = [
+  { id: 'cidadela', nome: 'Cidadela', temp: -2, chuva: 0, umidade: 0 },          // sul
+  { id: 'porto', nome: 'Porto Sombrio', temp: -4, chuva: 8, umidade: 12 },       // extremo sul
+  { id: 'zona-fria', nome: 'Zona Fria', temp: -12, chuva: 18, umidade: -4 },     // nordeste
+  { id: 'ether', nome: 'Ether', temp: 3, chuva: -5, umidade: -6 },               // norte
+  { id: 'arkan', nome: 'Arkan', temp: 0, chuva: -10, umidade: -12 },             // centro-sudoeste
+  { id: 'brook', nome: 'Brook West', temp: 1, chuva: 10, umidade: 8 },           // leste
+  { id: 'central', nome: 'Central de Etheria', temp: 1, chuva: 0, umidade: -2 }, // centro
+]
+
+// Ruído suave: dias vizinhos têm valores parecidos.
+const sorte = n => {
+  const v = Math.sin(n * 127.1 + 311.7) * 43758.5453
+  return v - Math.floor(v)
+}
+function onda(x) {
+  const i = Math.floor(x)
+  const f = x - i
+  const s = f * f * (3 - 2 * f)
+  return sorte(i) * (1 - s) + sorte(i + 1) * s
+}
+
+// Mistura o mês atual com o vizinho, para não haver saltos.
+function media(data, coluna) {
+  const posicao = data.getMonth() + (data.getDate() - 15) / 30
+  const antes = Math.floor(posicao)
+  const f = posicao - antes
+  const valor = m => MESES[(m + 12) % 12][coluna]
+  return valor(antes) * (1 - f) + valor(antes + 1) * f
+}
+
+const limitar = (v, min, max) => Math.round(Math.min(max, Math.max(min, v)))
+
+export function previsao(local, data) {
+  const dia = Math.round(Date.UTC(data.getFullYear(), data.getMonth(), data.getDate()) / 864e5)
+  const regiao = locais.indexOf(local)
+
+  // A mesma frente de tempo passa por todas as regiões.
+  const nuvens = onda(dia / 2.3) * 0.75 + onda(dia / 1.3 + regiao * 17) * 0.25
+  const chance = media(data, 1) + local.chuva
+  const chuva = limitar(chance + (nuvens - 0.5) * 90, 3, 95)
+
+  let icone = chuva >= 55 ? 'chuva' : chuva >= 32 ? 'nublado' : 'sol'
+
+  const base = media(data, 0) + local.temp + (onda(dia / 4 + 50) - 0.5) * 6
+  const efeito = icone === 'chuva' ? -2 : icone === 'sol' ? 1 : 0
+  const temp = Math.round(base + efeito)
+  const min = temp - (icone === 'sol' ? 5 : 3)
+  const max = temp + (icone === 'sol' ? 4 : 2)
+  const umidade = limitar(media(data, 2) + local.umidade + (nuvens - 0.5) * 30, 25, 98)
+
+  // Neve só quando chove e está perto de zero.
+  if (icone === 'chuva' && temp <= 1) icone = 'neve'
+
+  const texto = {
+    sol: chuva < 15 ? 'Ensolarado' : 'Poucas nuvens',
+    nublado: umidade > 85 ? 'Neblina' : 'Nublado',
+    chuva: chuva >= 75 ? 'Chuva forte' : 'Chuvas isoladas',
+    neve: 'Neve',
+  }[icone]
+
+  const vento = limitar(6 + onda(dia / 1.7 + regiao * 9) * 18 + (icone === 'chuva' ? 5 : 0), 3, 40)
+
+  return { icone, texto, temp, min, max, chuva, umidade, vento }
+}

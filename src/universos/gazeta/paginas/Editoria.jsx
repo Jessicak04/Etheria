@@ -13,7 +13,7 @@ export default function Editoria() {
 
 function Lista({ slug }) {
   const [busca, setBusca] = useState('')
-  const [limite, setLimite] = useState(7)
+  const [limite, setLimite] = useState(4)
 
   const achadas = materias.filter(m =>
     m.editoria === slug && m.titulo.toLowerCase().includes(busca.toLowerCase())
@@ -40,7 +40,7 @@ function Lista({ slug }) {
       </div>
 
       {achadas.length > limite && (
-        <button className="gz-mais" onClick={() => setLimite(limite + 6)}>Carregar mais</button>
+        <button className="gz-mais" onClick={() => setLimite(limite + 3)}>Mostrar mais</button>
       )}
     </>
   )

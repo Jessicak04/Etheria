@@ -166,12 +166,12 @@ textarea.rs-campo { resize: vertical; margin-bottom: 18px; }
 .rs-autor strong { font: 700 15px var(--maquina); color: var(--vermelho-txt); }
 .rs-autor div span { font-size: 13px; color: var(--suave); }
 
-/* Top 3 */
-.rs-top3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 34px; }
+/* Top 3 (mais acessadas): uma caixa só, com os três lado a lado */
+.rs-top3 { margin-bottom: 34px; }
 .rs-ranking { background: var(--painel); border: 1px solid var(--linha); padding: 20px 24px; }
-.rs-ranking h3 { font-size: 24px; margin-bottom: 6px; color: var(--vermelho-txt); }
-.rs-ranking a { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
-.rs-ranking li:last-child a { border-bottom: 0; }
+.rs-ranking h3 { font-size: 24px; margin-bottom: 14px; color: var(--vermelho-txt); }
+.rs-ranking ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.rs-ranking a { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; }
 .rs-pos { grid-row: span 2; font: 600 34px/1 var(--titulo); color: var(--vermelho); }
 .rs-rank-titulo { font: 500 20px/1.15 var(--titulo); text-transform: uppercase; }
 .rs-rank-metrica { font: 400 12px var(--maquina); color: var(--suave); }
@@ -198,5 +198,5 @@ textarea.rs-campo { resize: vertical; margin-bottom: 18px; }
 .rs .rs-mais { margin-top: 10px; font: 400 13px var(--maquina); color: var(--suave); }
 
 @media (max-width: 860px) {
-  .rs-top3, .rs-caixas { grid-template-columns: 1fr; }
+  .rs-caixas, .rs-ranking ol { grid-template-columns: 1fr; }
 }

@@ -10,7 +10,7 @@ export default function Materia() {
   const m = materias.find(x => x.id === id)
   if (!m) return <NaoEncontrada />
 
-  const outras = materias.filter(x => x.id !== id).slice(0, 3)
+  const outras = materias.filter(x => x.id !== id && x.editoria === m.editoria).slice(0, 3)
 
   return (
     <article className="gz-materia">
@@ -19,12 +19,11 @@ export default function Materia() {
       <p className="gz-linha-fina">{m.resumo}</p>
       <div className="gz-assinatura">Por {m.autor} · {noFuturo(m.data)}</div>
 
-      {m.imagem && (
-        <figure>
-          <Foto arquivo={m.imagem} alt={m.legenda ?? m.titulo} />
-          {m.legenda && <figcaption>{m.legenda}</figcaption>}
-        </figure>
-      )}
+      {/* Sem imagem cadastrada, o Foto mostra a tela padrão. */}
+      <figure>
+        <Foto arquivo={m.imagem} alt={m.legenda ?? m.titulo} />
+        {m.legenda && <figcaption>{m.legenda}</figcaption>}
+      </figure>
 
       {m.corpo.map((paragrafo, i) => <p key={i} className="gz-texto">{paragrafo}</p>)}
       {m.citacao && <blockquote>“{m.citacao}”</blockquote>}

@@ -51,3 +51,23 @@
 .gz-outros span { flex: 1; color: var(--cinza); font-size: 15px; }
 .gz-outros b { display: block; color: var(--tinta); font: 800 22px var(--manchete); font-stretch: 70%; }
 .gz-outros strong { font-size: 30px; }
+
+/* ---------- Ajustes da previsão ---------- */
+
+/* "Cidadela · Hoje" alinhado ao topo dos quadros */
+.gz-hoje { align-items: start; }
+
+/* Ícone + temperatura + frase: aumente para ir mais à direita */
+.gz-agora { padding-left: 70px; margin-top: 18px; }
+
+.gz-cabeca .gz-data { margin: 0 0 4px; }
+
+/* Botões das regiões ficam vermelhos ao passar o mouse */
+.gz .gz-locais button { transition: color 0.2s, border-color 0.2s; }
+.gz .gz-locais button:not([aria-pressed='true']):hover,
+.gz .gz-locais button:not([aria-pressed='true']):focus-visible { color: var(--vermelho); border-color: var(--vermelho); }
+.gz .gz-locais button[aria-pressed='true']:hover { background: var(--vermelho); border-color: var(--vermelho); }
+
+@media (max-width: 560px) {
+  .gz-agora { padding-left: 0; }
+}

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { universos } from '../dados/textos'
+import { noFuturo } from '../universos/gazeta/utils/dataFicticia'
 
 export default function Shell({
   tema, nome, sub,
@@ -8,15 +9,9 @@ export default function Shell({
   const base = import.meta.env.BASE_URL
 
   // Data ficcional do sistema: data atual + 51 anos.
-  const dataAtual = new Date()
-  dataAtual.setFullYear(dataAtual.getFullYear() + 51)
-
-  const dataSistema = new Intl.DateTimeFormat('pt-BR', {
-    weekday: 'long',
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric'
-  }).format(dataAtual)
+  const dataSistema = noFuturo(null, {
+    weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+  })
 
   const nomesUniversos = {
     '/cidadela': 'Cidadela',
