@@ -1,0 +1,5 @@
+/* "Junte-se a nós" centralizado e afastado da linha vermelha */
+@media (max-width: 860px) {
+  .rs .rs-menu-in { flex-direction: column; justify-content: center; gap: 4px; padding-bottom: 14px; }
+  .rs .rs-menu-links { justify-content: center; }
+}

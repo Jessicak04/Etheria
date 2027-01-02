@@ -1,0 +1,27 @@
+/* Textos justificados */
+.fx main p,
+.fx main li { text-align: justify; hyphens: auto; }
+
+/* Linhas curtas e etiquetas continuam como estavam */
+.fx main .fx-cartao p,
+.fx main .fx-classes li,
+.fx main .fx-linha li { text-align: initial; hyphens: manual; }
+.fx main .fx-numeros li { text-align: center; hyphens: manual; }
+.fx main .fx-linha p { text-align: justify; hyphens: auto; }
+
+/* Botão com ícone de download */
+.fx .fx-baixar { display: inline-flex; align-items: center; gap: 10px; }
+
+/* Aviso de denúncia enviada */
+.fx main p.fx-enviado {
+  margin: 8px 0 0;
+  padding: 12px 16px;
+  border: 1px solid #62d27c;
+  background: #14291a;
+  color: #dff7e4;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .fx .fx-topo nav a { padding: 6px 7px; font-size: 13px; letter-spacing: 0.04em; }
+}

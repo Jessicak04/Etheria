@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import { universos } from '../dados/textos'
-import { noFuturo } from '../universos/gazeta/utils/dataFicticia'
+import { universos } from '../../../dados/textos'
+import { noFuturo } from '../../gazeta/utils/dataFicticia'
 
 export default function Shell({
   tema, nome, sub,
@@ -15,7 +15,7 @@ export default function Shell({
 
   const nomesUniversos = {
     '/cidadela': 'Cidadela',
-    '/jornal-oficial': 'Gazetta',
+    '/gazeta': 'Gazeta',
     '/resistencia': 'Resistência',
     '/fai': 'F.A.I.'
   }
@@ -78,6 +78,15 @@ export default function Shell({
           </nav>
         )}
 
+
+        {/* No celular, o indicador vira uma linha simples (ver celular.css) */}
+        {tema === 'cidadela' && (
+          <p className="sistema-movel">
+            <i aria-hidden="true" />
+            <b>Sistema online</b>
+            <span>{noFuturo()}</span>
+          </p>
+        )}
 
         {/* Indicador do sistema */}
         {tema === 'cidadela' && (

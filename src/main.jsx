@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 
 // Estilos exclusivos da Cidadela.
-import './estilos/cidadela/index.css'
+import './universos/cidadela/estilos/index.css'
 
 import App from './App.jsx'
 

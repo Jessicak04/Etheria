@@ -36,7 +36,9 @@ export default function FaleConosco() {
           <label>Local<input required placeholder="Ex.: Distrito de Ferro" /></label>
           <label>O que você viu?<textarea required rows="5" /></label>
           <button className="fx-botao cheio">Enviar denúncia</button>
-          {enviado && <p role="status">Demonstração: a mensagem não foi enviada a ninguém.</p>}
+          {enviado && (
+            <p className="fx-enviado" role="status">✓ Denúncia enviada corretamente.</p>
+          )}
         </form>
 
         <div className="fx-orientacoes">
@@ -54,7 +56,12 @@ export default function FaleConosco() {
         <div className="fx-alistamento">
           <div>
             <p>O próximo ciclo de seleção será divulgado neste portal. Prepare sua documentação e conheça os requisitos.</p>
-            <a className="fx-botao" href={publico('fai/regulamento.txt')} download>Baixar regulamento</a>
+            <a className="fx-botao fx-baixar" href={publico('fai/regulamento.txt')} download>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />
+              </svg>
+              Baixar regulamento
+            </a>
           </div>
           <ul>{requisitos.map(r => <li key={r}>{r}</li>)}</ul>
         </div>

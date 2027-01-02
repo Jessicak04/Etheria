@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { editorias } from '../../../dados/gazeta/materias'
+import { editorias } from '../dados/materias'
 import { noFuturo } from '../utils/dataFicticia'
 import { BASE } from './Layout'
 import Foto from './Foto'

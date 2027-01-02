@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import NaoEncontrada from '../../../components/NaoEncontrada'
-import { materias, editorias } from '../../../dados/gazeta/materias'
+import { materias, editorias } from '../dados/materias'
 import { noFuturo } from '../utils/dataFicticia'
 import { BASE } from '../componentes/Layout'
 import Foto from '../componentes/Foto'
@@ -27,19 +27,6 @@ export default function Materia() {
 
       {m.corpo.map((paragrafo, i) => <p key={i} className="gz-texto">{paragrafo}</p>)}
       {m.citacao && <blockquote>“{m.citacao}”</blockquote>}
-
-      {m.comentarios.length > 0 && (
-        <section className="gz-comentarios">
-          <h3>Comentários ({m.comentarios.length})</h3>
-          {m.comentarios.map((c, i) => (
-            <div key={i} className={c.resposta ? 'resposta' : ''}>
-              <strong>{c.nome}</strong> · {c.tempo}
-              <br />
-              {c.texto}
-            </div>
-          ))}
-        </section>
-      )}
 
       <aside className="gz-relacionadas">
         {outras.map(x => (

@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { universos } from '../../../dados/textos'
+import BarraUniversos from '../../../components/BarraUniversos'
 import { estadoAtual, estados } from '../dados/textos'
 import { dataDoUniverso } from '../utils/formatar'
 import emblema from '../assets/emblema.svg'
 import '../estilos/fai.css'
+import '../estilos/ajustes.css'
 
 export const BASE = '/fai'
 
@@ -22,9 +23,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="fx">
-      <nav className="fx-universos" aria-label="Universos">
-        {universos.map(u => <NavLink key={u.to} to={u.to}>{u.nome}</NavLink>)}
-      </nav>
+      <BarraUniversos destaque="#d4a017" />
 
       <div className="fx-oficial">
         <span>Site oficial do Governo da Cidadela · Diretoria de Segurança</span>

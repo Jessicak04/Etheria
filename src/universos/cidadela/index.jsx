@@ -6,10 +6,10 @@
 // Dados dos mapas: dados/mapas.js
 
 import { useState } from 'react'
-import Shell from '../../components/Shell'
-import BarraInferior from '../../components/cidadela/RodapeHud'
 import { T } from '../../dados/textos'
-import MapaMetropole from './mapas/MapaMetropole'
+import Shell from './componentes/Shell'
+import BarraInferior from './componentes/RodapeHud'
+import MapaMetropole from './paginas/MapaMetropole'
 
 export default function Cidadela() {
   const t = T.cidadela

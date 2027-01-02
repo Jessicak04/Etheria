@@ -1,0 +1,64 @@
+/* =========================================================
+   CELULAR — CIDADELA (importar por último no index.css)
+========================================================= */
+
+/* O "Sistema Online" simples só aparece no celular. */
+.cidadela .sistema-movel { display: none; }
+
+@media (max-width: 720px) {
+  .cidadela .topo { align-items: center; gap: 10px; min-height: 0; }
+
+  /* Logo maior e nome um pouco menor */
+  .cidadela .topo .logo { width: 88px; height: 88px; }
+  .cidadela .topo .topo-titulos h1 { font-size: 1rem; letter-spacing: 0.16em; }
+
+  /* Troca a moldura grande por uma linha compacta */
+  .cidadela .sistema-status { display: none; }
+
+  .cidadela .topo .sistema-movel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 5px 14px;
+    border: 1px solid rgba(99, 125, 255, 0.6);
+    background: rgba(20, 30, 80, 0.45);
+    color: #dbe8f7;
+    font-family: var(--fonte-titulo);
+    font-size: 0.8rem;
+  }
+
+  .cidadela .sistema-movel i { width: 7px; height: 7px; border-radius: 50%; background: #00cfff; box-shadow: 0 0 8px #00cfff; }
+  .cidadela .sistema-movel b { color: #00cfff; letter-spacing: 0.1em; text-transform: uppercase; }
+}
+
+/* Toque na tela: nada de linha ou brilho "presos" depois de tocar */
+@media (hover: none) {
+  .cidadela a, .cidadela button, .cidadela path { -webkit-tap-highlight-color: transparent; }
+  .cidadela .topo .menu-cidadela-link::after { display: none; }
+  .cidadela .topo .menu-cidadela-link:not(.active):hover { color: var(--cor-texto-secundario); text-shadow: none; }
+}
+
+/* Mapas maiores */
+@media (max-width: 900px) {
+  .cidadela .conteudo-principal:has(.metro) { width: 96%; }
+
+  .cidadela .metro-janela {
+    overflow-x: auto;
+    border: 1px solid rgba(0, 207, 255, 0.35);
+    background: #060d1b;
+  }
+
+  /* Mapa isométrico: maior que a tela, arraste para o lado */
+  .cidadela .metro-janela.ampla .metro-palco { width: 180%; }
+
+  .cidadela .metro-dica {
+    margin: 6px 0 0;
+    color: #9fb6d6;
+    font-family: var(--titulo);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}

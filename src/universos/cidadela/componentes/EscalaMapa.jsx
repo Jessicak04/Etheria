@@ -1,4 +1,4 @@
-import '../../estilos/cidadela/escala.css'
+import '../estilos/escala.css'
 
 // Escalas fictícias: uma para cada nível do mapa.
 const ESCALAS = {

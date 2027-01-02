@@ -1,0 +1,4 @@
+/* Gazeta no celular: título em uma linha só */
+@media (max-width: 560px) {
+  .gz .gz-cabeca h2 { font-size: 34px; white-space: nowrap; }
+}

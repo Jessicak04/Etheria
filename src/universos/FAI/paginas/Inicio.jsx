@@ -35,7 +35,7 @@ export default function Inicio() {
           ))}
         </div>
 
-        <Titulo sobre="Colabore">Mais procurados</Titulo>
+        <Titulo sobre="Colabore">Procurados</Titulo>
         <div className="fx-colunas quatro">
           {procurados.map(p => <CartaoProcurado key={p.slug} p={p} />)}
         </div>

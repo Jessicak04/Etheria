@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { T, universos } from '../../../dados/textos'
-import { editorias } from '../../../dados/gazeta/materias'
-import '../../../estilos/gazeta/gazeta.css'
+import { T } from '../../../dados/textos'
+import BarraUniversos from '../../../components/BarraUniversos'
+import { editorias } from '../dados/materias'
+import '../estilos/gazeta.css'
 
 export const BASE = '/gazeta'
 
@@ -20,9 +21,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="gz">
-      <nav className="gz-universos" aria-label="Universos">
-        {universos.map(u => <NavLink key={u.to} to={u.to}>{u.nome}</NavLink>)}
-      </nav>
+      <BarraUniversos destaque="#c23b34" />
 
       <header className="gz-topo">
         <div className="gz-cidade">Cidadela</div>

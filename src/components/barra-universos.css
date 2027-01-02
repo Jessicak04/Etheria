@@ -1,0 +1,32 @@
+/* As classes repetidas dão prioridade sobre os estilos de cada universo. */
+nav.barra-universos.barra-universos {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 30px;
+  padding: 0 max(20px, (100% - 1180px) / 2);
+  background: #000;
+  font: 400 14px/1.7 'Newsreader', serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+nav.barra-universos.barra-universos a {
+  padding: 9px 0 7px !important;
+  white-space: nowrap;
+  color: #c9c4ba;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+nav.barra-universos.barra-universos a.active { color: #fff; border-color: var(--destaque); }
+
+@media (max-width: 560px) {
+  nav.barra-universos.barra-universos {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+}

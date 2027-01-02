@@ -2,10 +2,11 @@
 // faixa "última hora" e rodapé.
 import { useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { universos } from '../../../dados/textos'
+import BarraUniversos from '../../../components/BarraUniversos'
 import { textos, BASE } from '../dados/textos'
 import emblema from '../assets/emblema.svg'
 import '../estilos/resistencia.css'
+import '../estilos/celular.css'
 
 const secoes = [
   { to: BASE, nome: 'Início', end: true },
@@ -24,11 +25,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="rs">
-      <nav className="rs-universos" aria-label="Universos">
-        <div className="rs-in">
-          {universos.map(u => <NavLink key={u.to} to={u.to}>{u.nome}</NavLink>)}
-        </div>
-      </nav>
+      <BarraUniversos destaque="#ff3b47" />
 
       <header className="rs-topo">
         <div className="rs-in rs-topo-in">

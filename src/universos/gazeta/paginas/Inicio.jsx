@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { materias } from '../../../dados/gazeta/materias'
+import { materias } from '../dados/materias'
 import { noFuturo } from '../utils/dataFicticia'
 import Cartao from '../componentes/Cartao'
 

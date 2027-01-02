@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { locais, previsao } from '../../../dados/gazeta/clima'
+import { locais, previsao } from '../dados/clima'
 import { noFuturo } from '../utils/dataFicticia'
 import IconeClima from '../componentes/IconeClima'
 

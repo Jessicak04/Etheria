@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { pais, estados, tiposPino } from '../../../dados/cidadela/mapas'
-import * as etheria from '../../../dados/cidadela/contornosEtheria'
-import * as cidadela from '../../../dados/cidadela/contornosCidadela'
-import * as zonaCinzenta from '../../../dados/cidadela/contornosZonaCinzenta'
-import Cadeado from '../../../components/cidadela/cadeado'
-import EscalaMapa from '../../../components/cidadela/EscalaMapa'
-import '../../../estilos/cidadela/metropole.css'
+import { pais, estados, tiposPino } from '../dados/mapas'
+import * as etheria from '../dados/contornosEtheria'
+import * as cidadela from '../dados/contornosCidadela'
+import * as zonaCinzenta from '../dados/contornosZonaCinzenta'
+import Cadeado from '../componentes/Cadeado'
+import EscalaMapa from '../componentes/EscalaMapa'
+import '../estilos/metropole.css'
 
 // Medidas em unidades de visor-mapa.svg.
 const PALCO = { x: 40, y: 150, w: 1620, h: 718 }
@@ -281,6 +281,15 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
   const [destaque, setDestaque] = useState(null)
   const esperaClique = useRef(null)
   const esperaTroca = useRef(null)
+  const janela = useRef(null)
+
+  // Zona Cinzenta no celular: mapa ampliado, que começa centralizado.
+  const ampla = estreita && nivel === 'pontos' && !sel
+
+  useEffect(() => {
+    const el = janela.current
+    if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2
+  }, [ampla])
 
   useEffect(() => {
     if (!montando) return
@@ -313,7 +322,7 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
   // Zona Cinzenta: aproxima do local, para mostrar os detalhes.
   if (nivel === 'pontos' && contorno) {
     const [ax, ay] = contorno.ancora
-    const [alvoX, alvoY] = estreita ? [852, 528] : [650, 528]
+    const [alvoX, alvoY] = estreita ? [856, 518] : [650, 528]
 
     escala = ESCALA_BASE * ZOOM_LOCAL
     centro = [
@@ -340,6 +349,9 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
   }
 
   function abrir(id) {
+    // O último nível não tem para onde avançar.
+    if (nivel === 'pontos') return
+
     const r = regioes.find(x => x.id === id)
     if (!r || !liberada(r)) return
 
@@ -369,8 +381,11 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
   }
 
   const ancora = contorno && !estreita && paraPalco(contorno.ancora)
+  // No celular, recorta rente ao desenho para o mapa ficar maior.
+  const largura = vw * ESCALA_BASE + 40
+  const altura = vh * ESCALA_BASE + 40
   const caixa = estreita
-    ? '92 233 1521 590'
+    ? `${856 - largura / 2} ${518 - altura / 2} ${largura} ${altura}`
     : `${PALCO.x} ${PALCO.y} ${PALCO.w} ${PALCO.h}`
 
   // Entre dois trajetos até a ficha, usa o que passa mais longe dos cadeados.
@@ -403,6 +418,7 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
         </div>
 
 
+        <div ref={janela} className={`metro-janela${ampla ? ' ampla' : ''}`}>
         <svg viewBox={caixa} className="metro-palco">
           <defs>
             <linearGradient id="metro-cores" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="853">
@@ -424,22 +440,26 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
             </mask>
           </defs>
 
-          <path className="metro-fundo" d={EXTERIOR} />
-          <path d={INTERIOR} fill="url(#metro-grade)" />
+          {!estreita && (
+            <>
+            <path className="metro-fundo" d={EXTERIOR} />
+            <path d={INTERIOR} fill="url(#metro-grade)" />
 
-          {/* O visor recebe o degradê ciano e violeta do menu */}
-          <rect className="metro-moldura" width="1671" height="941" fill="url(#metro-cores)" mask="url(#metro-mascara)" />
-          <path className="metro-cometa" pathLength="100" d={EXTERIOR} />
+            {/* O visor recebe o degradê ciano e violeta do menu */}
+            <rect className="metro-moldura" width="1671" height="941" fill="url(#metro-cores)" mask="url(#metro-mascara)" />
+            <path className="metro-cometa" pathLength="100" d={EXTERIOR} />
 
-          {[0, 22.3, 45.7].map((x, i) => (
-            <path
-              key={x}
-              d={LISTRA}
-              transform={`translate(${x} 0)`}
-              className="metro-listra"
-              style={{ animationDelay: `${i * 0.25}s` }}
-            />
-          ))}
+            {[0, 22.3, 45.7].map((x, i) => (
+              <path
+                key={x}
+                d={LISTRA}
+                transform={`translate(${x} 0)`}
+                className="metro-listra"
+                style={{ animationDelay: `${i * 0.25}s` }}
+              />
+            ))}
+            </>
+          )}
 
           <g clipPath="url(#metro-recorte)">
             <ellipse cx="750" cy="270" rx="560" ry="50" fill="url(#metro-luz)" className="metro-scan">
@@ -562,6 +582,9 @@ export default function MapaMetropole({ nivel, sel, onSel, onAbrir, onIr }) {
             </>
           )}
         </svg>
+        </div>
+
+        {ampla && <p className="metro-dica">Arraste o mapa para os lados</p>}
 
         {!estreita && (
           <div className="metro-escala">

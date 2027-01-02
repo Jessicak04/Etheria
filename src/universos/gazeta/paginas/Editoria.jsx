@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import NaoEncontrada from '../../../components/NaoEncontrada'
-import { materias, editorias } from '../../../dados/gazeta/materias'
+import { materias, editorias } from '../dados/materias'
 import Cartao from '../componentes/Cartao'
 
 export default function Editoria() {
